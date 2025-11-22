@@ -1,7 +1,7 @@
 import { useContext } from "react";
-import { View } from 'react-native'
 import i18n from '../../i18n';
 
+import Container from "../components/components/Container";
 import ButtonAccept from '../components/components/ButtonAccept'
 import HeaderStatistics from "../components/statistics/HeaderStatistics";
 import BodyStatistics from "../components/statistics/BodyStatistics";
@@ -10,8 +10,6 @@ import { StackNavigation } from '../types/props.types'
 import { IUser } from "../interface/User";
 
 import { UserContext } from '../server/context/user.context'
-
-import { generalStyles } from "../styles/general.styles";
 
 const Statistics = ({ navigation }: { navigation: StackNavigation }) => {
 
@@ -22,11 +20,11 @@ const Statistics = ({ navigation }: { navigation: StackNavigation }) => {
     }
 
     return (
-        <View style={generalStyles.containerGeneral}>
+        <Container>
             <HeaderStatistics categories={categories} />
             <BodyStatistics categories={categories} />
             <ButtonAccept text={i18n.t("accept")} func={goBack} isCategory={false} />
-        </View>
+        </Container>
     )
 }
 

@@ -5,6 +5,7 @@
     "version": "1.1.9",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "newArchEnabled": false,
     "splash": {
       "image": "./assets/splash.png",
       "backgroundColor": "#00ACC1",
@@ -25,21 +26,18 @@
       },
       "permissions": [
         "com.android.vending.BILLING"
-      ]
+      ],
+      "edgeToEdgeEnabled": true
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "react-native-iap",
+      "expo-iap",
       [
-        "expo-build-properties",
+        "react-native-google-mobile-ads",
         {
-          "android": {
-            "compileSdkVersion": 34,
-            "targetSdkVersion": 35,
-            "buildToolsVersion": "35.0.0"
-          }
+          "androidAppId": "ca-app-pub-8789796567862358~4973134195"
         }
       ]
     ],
@@ -48,8 +46,5 @@
         "projectId": "7619cdad-0589-4c10-aa93-30c90f3912ca"
       }
     }
-  },
-  "react-native-google-mobile-ads": {
-    "android_app_id": "ca-app-pub-8789796567862358~4973134195"
   }
 }

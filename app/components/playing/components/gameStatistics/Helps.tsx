@@ -1,5 +1,5 @@
-import { Pressable, View, Text, Dimensions } from 'react-native'
-import Icon from 'react-native-vector-icons/Entypo'
+import { Pressable, Text, Dimensions } from 'react-native'
+import { Entypo } from '@expo/vector-icons'
 
 import { HelpsPropsType } from '../../../../types/props.types'
 
@@ -17,7 +17,7 @@ const Helps = ({ isAnswered, helps, changeHelp }: HelpsPropsType) => {
             <Text style={[playingStyles.helpText, {
                 marginRight: Dimensions.get("window").width / 72
             }]}>{helps}</Text>
-            <Icon name='help' color={'#ffffff'} size={Dimensions.get("window").height / 39} />
+            <Entypo name='help' color={'#ffffff'} size={Dimensions.get("window").height / 39} />
         </Pressable>
     )
 }

@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { EXPO_STORAGE } from '@env';
 
 import { IOptionUser, IPayment, IUser } from '../../interface/User'
-import { Action, StackNavigation } from '../../types/props.types'
+import { StackNavigation } from '../../types/props.types'
 
 import { initialState } from '../value/user.value'
 import { ACTION_CATEGORY, CHANGE_HELPS, CORRECT_CATEGORY, COUNT_CATEGORY, INITIALIZE_STATE, PAYMENT, SELECT_CATEGORY, UPDATE_OPTIONS } from '../constants/user.const'
@@ -15,8 +15,10 @@ export const UserContext = createContext<IUser>(initialState)
 
 const UserGlobalContext = ({ children }: { children: ReactNode }) => {
 
-    const [state, dispatch] = useReducer<(state: IUser, actions: Action) => IUser>(userReducer, initialState)
-    const [isInitialized, setIsInitialized] = useState(false);
+    const [state, dispatch] = useReducer(userReducer, initialState)
+    const [isInitialized, setIsInitialized] = useState<boolean>(false);
+    const [isFirstStart, setIsFirstStart] = useState<boolean>(false)
+    const [isReviewed, setIsReviewed] = useState<boolean>(true)
 
     useEffect(() => {
         const initializeState = async () => {
@@ -145,7 +147,7 @@ const UserGlobalContext = ({ children }: { children: ReactNode }) => {
     }
 
     return (
-        <UserContext.Provider value={{ ...state, optionsAction, categoryAction, categoryAllAction, helpsAction, paymentAction, correctAction, countAction }}>
+        <UserContext.Provider value={{ ...state, optionsAction, categoryAction, categoryAllAction, helpsAction, paymentAction, correctAction, countAction, isFirstStart, setIsFirstStart, isReviewed, setIsReviewed }}>
             {children}
         </UserContext.Provider>
     )

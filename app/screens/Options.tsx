@@ -1,12 +1,10 @@
 import { useContext, useState } from 'react'
-import { View } from 'react-native'
 import i18n from '../../i18n';
 
+import Container from '../components/components/Container';
 import AmountOptions from '../components/options/AmountOptions'
 import AmountQuestions from '../components/options/AmountQuestions'
 import ButtonAccept from '../components/components/ButtonAccept'
-
-import { generalStyles } from '../styles/general.styles'
 
 import { IOptionUser, IUser } from '../interface/User'
 import { StackNavigation } from '../types/props.types'
@@ -29,11 +27,11 @@ const Options = ({ navigation }: { navigation: StackNavigation }) => {
     }
 
     return (
-        <View style={generalStyles.containerGeneral}>
+        <Container>
             <AmountOptions amountOptions={optionUser.amountOptions} setOptionsUser={setOptionUser} />
             <AmountQuestions amountQuestions={optionUser.amountQuestions} setOptionsUser={setOptionUser} />
             <ButtonAccept text={i18n.t("accept")} func={goBack} isCategory={false} />
-        </View>
+        </Container>
     )
 }
 

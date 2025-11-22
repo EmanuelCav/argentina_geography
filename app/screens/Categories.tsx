@@ -1,10 +1,9 @@
 import { useContext, useEffect, useState } from "react";
-import { Text, View } from 'react-native'
+import { Text } from 'react-native'
 import { fetch } from "@react-native-community/netinfo";
 import i18n from '../../i18n';
 
-import { generalStyles } from '../styles/general.styles'
-
+import Container from "../components/components/Container";
 import ButtonAccept from '../components/components/ButtonAccept'
 import ShowCategories from '../components/categories/ShowCategories'
 import TitleCategories from '../components/categories/TitleCategories'
@@ -64,8 +63,8 @@ const Categories = ({ navigation, route }: CategoriesType) => {
     }, [isStart])
 
     return (
-        <View style={generalStyles.containerGeneral}>
-            <BackStart back={() => navigation.replace("Home")} />
+        <Container>
+            <BackStart back={route.params.isPlaying ? () => navigation.replace("Home") : () => navigation.goBack()} />
             <TitleCategories />
             <ActionsCategories categoryAllAction={categoryAllAction!} />
             {
@@ -74,7 +73,7 @@ const Categories = ({ navigation, route }: CategoriesType) => {
             <ShowCategories categories={isConnection ? categories : categories.filter(c => !c.isImage)} categoryAction={categoryAction!} />
             <ButtonAccept text={route.params.isPlaying ? `${i18n.t("start")}` : `${i18n.t("accept")}`}
                 isCategory={route.params.isPlaying ? isConnection ? categories.filter(c => c.isSelect).length === 0 : categories.filter(c => !c.isImage).filter(c => c.isSelect).length === 0 : false} func={accept} />
-        </View>
+        </Container>
     )
 }
 

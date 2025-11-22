@@ -136,12 +136,11 @@ export const playingStyles = StyleSheet.create({
         top: 0,
         left: 0,
         zIndex: 20,
-        width: '100%',
-        height: '100%',
+        width: Dimensions.get("window").width,
+        height: Dimensions.get("window").height,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: 'rgba(0, 172, 193, 0.5)',
-        margin: Dimensions.get("window").height / 106
+        backgroundColor: 'rgba(0, 172, 193, 0.5)'
     },
 
     containPreFinish: {

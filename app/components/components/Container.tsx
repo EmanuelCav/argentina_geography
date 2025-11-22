@@ -1,6 +1,10 @@
 import { ReactNode } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { Dimensions, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { generalStyles } from '../../styles/general.styles';
+
+const dimensionsSpace = Dimensions.get("window").height / 74
 
 const Container = ({ children }: { children: ReactNode }) => {
   return (
@@ -15,24 +19,17 @@ const SafeAreaWrapper = ({ children }: { children: ReactNode }) => {
 
   return (
     <View style={[
-      styles.container,
+      generalStyles.containerGeneral,
       {
-        paddingTop: insets.top,
-        paddingBottom: insets.bottom,
-        paddingLeft: insets.left,
-        paddingRight: insets.right
+        paddingTop: insets.top + dimensionsSpace,
+        paddingBottom: insets.bottom + dimensionsSpace,
+        paddingLeft: insets.left + dimensionsSpace,
+        paddingRight: insets.right + dimensionsSpace,
       }
     ]}>
       {children}
     </View>
   );
-};
+}
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#B3E5FC'
-  }
-})
-
-export default Container
+export default Container;

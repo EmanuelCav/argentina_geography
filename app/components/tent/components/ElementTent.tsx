@@ -8,8 +8,8 @@ import { tentStyle } from '../../../styles/tent.styles'
 const ElementTent = ({ element, handleBuy }: ElementTentPropsType) => {
     return (
         <View style={tentStyle.containElement}>
-            <Text style={tentStyle.titleElement}>{element.name}</Text>
-            <Text style={tentStyle.priceElement}>{element.localizedPrice}</Text>
+            <Text style={tentStyle.titleElement}>{element.displayName}</Text>
+            <Text style={tentStyle.priceElement}>{element.displayPrice}</Text>
             <Pressable onPress={() => handleBuy(element)} style={({ pressed }) => [
                 {
                     backgroundColor: pressed ? '#32b2c2' : '#00ACC1',

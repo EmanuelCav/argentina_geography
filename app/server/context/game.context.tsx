@@ -1,6 +1,6 @@
 import { ReactNode, createContext, useReducer } from 'react'
 
-import { Action, StackNavigation } from '../../types/props.types'
+import { StackNavigation } from '../../types/props.types'
 import { ICategory, IGame, IQuestion } from '../../interface/Game'
 
 import gameReducer from '../reducer/game.reducer'
@@ -13,7 +13,7 @@ export const GameContext = createContext<IGame>(initialState)
 
 const GameGlobalContext = ({ children }: { children: ReactNode }) => {
 
-    const [state, dispatch] = useReducer<(state: IGame, action: Action) => IGame>(gameReducer, initialState)
+    const [state, dispatch] = useReducer(gameReducer, initialState)
 
     const gameAction = (allQuestions: IQuestion[], categories: ICategory[], amountQuestions: number, amountOptions: number, navigation: StackNavigation, isConnection: boolean) => {
 
@@ -26,7 +26,7 @@ const GameGlobalContext = ({ children }: { children: ReactNode }) => {
             payload: game
         })
 
-        dispatch({
+        dispatch!({
             type: LOADING,
             payload: false
         })

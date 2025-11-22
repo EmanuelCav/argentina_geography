@@ -16,6 +16,10 @@ export interface IUser {
     categoryAllAction?: (isSelect: boolean) => void;
     helpsAction?: (type: HelpType) => void;
     paymentAction?: (data: IPayment) => void;
+    isFirstStart?: boolean;
+    setIsFirstStart?: (isFirstStart: boolean) => void;
+    isReviewed?: boolean;
+    setIsReviewed?: (isReviewed: boolean) => void;
 }
 
 export interface IOptionUser {

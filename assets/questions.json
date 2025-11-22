@@ -3994,14 +3994,6 @@
     {
         "question": "¿Dónde nos encontramos?",
         "category": "Lugares turísticos y emblemáticos",
-        "answer": "Termas del Río Jordán",
-        "options": [],
-        "image": "https://res.cloudinary.com/projects-emanuek/image/upload/v1707875790/geography_argentina/termas_del_rio_roldan_wghb9k.jpg",
-        "isAnswer": true
-    },
-    {
-        "question": "¿Dónde nos encontramos?",
-        "category": "Lugares turísticos y emblemáticos",
         "answer": "Los Terrones",
         "options": [],
         "image": "https://res.cloudinary.com/projects-emanuek/image/upload/v1707875771/geography_argentina/los_terrones_wlejmu.jpg",

@@ -1,3 +1,5 @@
+import { Reducer } from "react";
+
 import { IUser } from "../../interface/User";
 import { Action } from "../../types/props.types";
 
@@ -5,7 +7,7 @@ import { SELECT_CATEGORY, UPDATE_OPTIONS, INITIALIZE_STATE, ACTION_CATEGORY, CHA
 
 import { initialState } from "../value/user.value";
 
-const userReducer = (state: IUser = initialState, action: Action): IUser | any => {
+const userReducer: Reducer<IUser, Action> = (state: IUser = initialState, action: Action): IUser | any => {
 
     switch (action.type) {
         case INITIALIZE_STATE:

@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from 'react'
-import { BackHandler, View } from 'react-native'
+import { BackHandler, Platform, StatusBar } from 'react-native'
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { InterstitialAd, AdEventType, RewardedAd, RewardedAdEventType, TestIds } from 'react-native-google-mobile-ads';
 import { EXPO_INTERSTITIAL, EXPO_RECOMPESADO } from '@env';
 import { fetch } from "@react-native-community/netinfo";
@@ -16,6 +17,7 @@ import { IUser } from '../interface/User'
 import { PlayingType } from '../types/props.types'
 import { HelpType } from '../types/key.props';
 
+import Container from '../components/components/Container';
 import Question from '../components/playing/Question'
 import GameStatistics from '../components/playing/GameStatistics'
 import Options from '../components/playing/Options'
@@ -23,8 +25,6 @@ import Answer from '../components/playing/Answer'
 import PreFinish from '../components/playing/PreFinish'
 import Finish from '../components/playing/Finish'
 import ShowExit from '../components/playing/ShowExit';
-
-import { generalStyles } from '../styles/general.styles'
 
 import { helpsOptions } from '../helper/playing'
 import { emptyOptions } from '../helper/game'
@@ -43,7 +43,7 @@ const rewarded = RewardedAd.createForAdRequest(adUnitIdReward, {
 
 const Playing = ({ navigation, route }: PlayingType) => {
 
-    const { amountOptions, helpsAction, helps, isAdd, countAction, correctAction } = useContext<IUser>(UserContext)
+    const { amountOptions, helpsAction, helps, isAdd, countAction, correctAction, setIsReviewed } = useContext<IUser>(UserContext)
     const { questions, dispatch } = useContext<IGame>(GameContext)
 
     const [seconds, setSeconds] = useState<number>(0)
@@ -127,15 +127,20 @@ const Playing = ({ navigation, route }: PlayingType) => {
         setOptionsHelped([])
     }
 
-    const continueHome = () => {
+    const continueHome = async () => {
+
+        const optionsAllQuestions = allQuestions.filter((aq) => aq.options.length > 0)
+        emptyOptions(optionsAllQuestions)
+        setNumberQuestion(0)
+        setIsReviewed!(false)
 
         try {
 
-            const optionsAllQuestions = allQuestions.filter((aq) => aq.options.length > 0)
-            emptyOptions(optionsAllQuestions)
+            const storedCount = await AsyncStorage.getItem('reviewCount')
+            const count = storedCount ? parseInt(storedCount, 10) : 0
 
             if (isConnectionPlaying) {
-                if ((interstitial.loaded || isIntersitialLoaded) && isAdd) {
+                if ((interstitial.loaded || isIntersitialLoaded) && isAdd && count !== 0) {
                     interstitial.show()
                 }
             }
@@ -223,7 +228,17 @@ const Playing = ({ navigation, route }: PlayingType) => {
             setIsIntersitialLoaded(true)
         });
 
+        const unsubscribeOpened = interstitial.addAdEventListener(AdEventType.OPENED, () => {
+            if (Platform.OS === 'ios') {
+                StatusBar.setHidden(true);
+            }
+        });
+
         const unsubscribedClosed = interstitial.addAdEventListener(AdEventType.CLOSED, () => {
+            if (Platform.OS === 'ios') {
+                StatusBar.setHidden(false);
+            }
+
             setIsIntersitialLoaded(false)
             loadInterstitialAd();
         });
@@ -232,6 +247,7 @@ const Playing = ({ navigation, route }: PlayingType) => {
 
         return () => {
             unsubscribeLoaded()
+            unsubscribeOpened()
             unsubscribedClosed()
         };
     }, []);
@@ -287,7 +303,7 @@ const Playing = ({ navigation, route }: PlayingType) => {
     }, [isConnectionPlaying])
 
     return (
-        <View style={generalStyles.containerGeneral}>
+        <Container>
             <Question question={!isGameError ? questions[numberQuestion] : gameErrors[numberQuestion]} />
             <GameStatistics minutes={minutes} seconds={seconds} setSeconds={setSeconds} setMinutes={setMinutes}
                 questions={!isGameError ? questions.length : gameErrors.length} numberQuestion={numberQuestion + 1} realSeconds={realSeconds} realMinutes={realMinutes} isGameError={isGameError}
@@ -309,7 +325,7 @@ const Playing = ({ navigation, route }: PlayingType) => {
                 isFinish && <Finish seconds={realSeconds} minutes={realMinutes} corrects={corrects} questions={!isGameError ? questions.length : gameErrors.length} isRecompensadoLoaded={isRecompensadoLoaded || rewarded.loaded}
                     showErrors={showErrors} continueHome={continueHome} isGameError={isGameError} isAdd={isAdds} changeHelp={changeHelp} isConnection={route.params.isConnection} isConnectionPlaying={isConnectionPlaying} />
             }
-        </View>
+        </Container>
     )
 }
 

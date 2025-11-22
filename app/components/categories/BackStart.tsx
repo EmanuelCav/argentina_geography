@@ -1,12 +1,12 @@
 import { Dimensions, View } from 'react-native'
-import Icon from 'react-native-vector-icons/AntDesign';
+import { AntDesign } from '@expo/vector-icons'
 
 import { categoriesStyle } from '../../styles/categories.styles'
 
 const BackStart = ({ back }: { back: () => void }) => {
     return (
         <View style={categoriesStyle.backContainer}>
-            <Icon
+            <AntDesign
                 name="caretleft"
                 color='#00ACC1'
                 size={Dimensions.get("window").height / 34}

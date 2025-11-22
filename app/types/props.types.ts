@@ -1,7 +1,7 @@
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { SetStateAction } from "react";
-import { Product } from "react-native-iap";
 import { RouteProp } from "@react-navigation/native";
+import { Product } from "expo-iap";
 
 import { IOptionUser } from "../interface/User";
 import { ICategory, IQuestion } from "../interface/Game";

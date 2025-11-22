@@ -1,5 +1,5 @@
 import { View } from 'react-native'
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import i18n from '../../../i18n';
 
 import allQuestions from '../../../assets/questions.json'
@@ -11,17 +11,18 @@ import { MenuPropsType } from '../../types/props.types'
 import ButtonMenu from './components/ButtonMenu'
 
 import { LOADING } from '../../server/constants/game.const'
+import { UserContext } from '../../server/context/user.context';
 
 const Menu = ({ navigation, categories, amountOptions, amountQuestions, gameAction, handleChangeView, isConnection, dispatch, categoryAllAction }: MenuPropsType) => {
 
   const [isStart, setIsStart] = useState<boolean>(false)
-  const [isFirstStart, setIsFirstStart] = useState<boolean>(false)
+  const { setIsFirstStart, isFirstStart } = useContext(UserContext)
 
   const start = () => {
 
     if (!isFirstStart) {
       categoryAllAction(false)
-      setIsFirstStart(true)
+      setIsFirstStart!(true)
 
       navigation.navigate('Categories', {
         isPlaying: true
@@ -67,7 +68,7 @@ const Menu = ({ navigation, categories, amountOptions, amountQuestions, gameActi
 
     if (!isFirstStart) {
       categoryAllAction(false)
-      setIsFirstStart(true)
+      setIsFirstStart!(true)
     }
 
     navigation.navigate('Categories', {
