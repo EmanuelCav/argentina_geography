@@ -5,6 +5,8 @@ import Container from '../components/components/Container';
 import AmountOptions from '../components/options/AmountOptions'
 import AmountQuestions from '../components/options/AmountQuestions'
 import ButtonAccept from '../components/components/ButtonAccept'
+import SelectLanguage from '../components/options/SelectLanguage';
+import ChangeLanguageOptions from '../components/options/ChangeLanguageOptions';
 
 import { IOptionUser, IUser } from '../interface/User'
 import { StackNavigation } from '../types/props.types'
@@ -14,13 +16,13 @@ import { UserContext } from '../server/context/user.context'
 const Options = ({ navigation }: { navigation: StackNavigation }) => {
 
     const { amountOptions, amountQuestions, optionsAction } = useContext<IUser>(UserContext)
+    const [isSelectLanguage, setIsSelectLanguage] = useState<boolean>(false)
+    const [languageSelected, setLanguageSelected] = useState<string>(i18n.locale)
 
-    const initialState: IOptionUser = {
+    const [optionUser, setOptionUser] = useState<IOptionUser>(() => ({
         amountOptions,
         amountQuestions
-    }
-
-    const [optionUser, setOptionUser] = useState<IOptionUser>(initialState)
+    }))
 
     const goBack = () => {
         optionsAction!(optionUser, navigation)
@@ -28,6 +30,11 @@ const Options = ({ navigation }: { navigation: StackNavigation }) => {
 
     return (
         <Container>
+            {
+                isSelectLanguage && <SelectLanguage setIsSelectLanguage={setIsSelectLanguage}
+                    languageSelected={languageSelected} setLanguageSelected={setLanguageSelected} />
+            }
+            <ChangeLanguageOptions handleSelectLanguage={() => setIsSelectLanguage(true)} />
             <AmountOptions amountOptions={optionUser.amountOptions} setOptionsUser={setOptionUser} />
             <AmountQuestions amountQuestions={optionUser.amountQuestions} setOptionsUser={setOptionUser} />
             <ButtonAccept text={i18n.t("accept")} func={goBack} isCategory={false} />

@@ -23,7 +23,7 @@ const Statistics = ({ navigation }: { navigation: StackNavigation }) => {
         <Container>
             <HeaderStatistics categories={categories} />
             <BodyStatistics categories={categories} />
-            <ButtonAccept text={i18n.t("accept")} func={goBack} isCategory={false} />
+            <ButtonAccept text={i18n.t("return")} func={goBack} isCategory={false} />
         </Container>
     )
 }

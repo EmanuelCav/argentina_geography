@@ -37,5 +37,9 @@
     "aidsCorrectly": "pistas correctamente!",
     "exit": "Salir",
     "cancel": "CANCELAR",
-    "sureExit": "¿Estás seguro de que deseas salir?"
+    "sureExit": "¿Estás seguro de que deseas salir?",
+    "language": "Idioma",
+    "select": "SELECCIONAR",
+    "selectLanguage": "Seleccionar un idioma",
+    "total": "TOTAL"
 }

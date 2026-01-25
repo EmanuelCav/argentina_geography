@@ -45,19 +45,18 @@ export const categoriesStyle = StyleSheet.create({
     },
 
     categoryText: {
-        color: '#ffffff',
-        fontSize: Dimensions.get("window").height / 52
+        color: '#ffffff'
     },
 
     categoryTextAction: {
-        color: '#4ea6ad',
+        color: '#00ACC1',
         fontSize: Dimensions.get("window").height / 41,
         fontWeight: '600'
     },
 
     textTitleCategories: {
-        color: '#4ea6ad',
-        fontSize: Dimensions.get("window").height / 41,
+        color: '#00ACC1',
+        fontSize: Dimensions.get("window").height / 47,
         fontWeight: '600',
         textAlign: 'center'
     },
@@ -78,7 +77,7 @@ export const categoriesStyle = StyleSheet.create({
         borderColor: '#ffffff',
         borderWidth: 1,
         borderStyle: 'solid',
-        width: '40%',
+        width: '48%',
         shadowColor: "#000",
         shadowOffset: {
             width: 0,
@@ -91,8 +90,7 @@ export const categoriesStyle = StyleSheet.create({
 
     textButtonActionCategory: {
         color: '#ffffff',
-        fontWeight: '500',
-        fontSize: Dimensions.get("window").height / 52
+        fontWeight: '500'
     },
 
     textWithoutConnection: {

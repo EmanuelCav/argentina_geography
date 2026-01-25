@@ -114,7 +114,7 @@ const Tent = ({ navigation }: { navigation: StackNavigation }) => {
             {
                 buyStatus && <Text style={tentStyle.buyStatus}>{buyStatus}</Text>
             }
-            <MenuTent elements={products} handleBuy={handleBuy} />
+            <MenuTent elements={products} handleBuy={handleBuy} isAdd={isAdd} />
             <ButtonAccept func={handleGoBack} text={i18n.t("return")} isCategory={false} />
         </Container>
     );

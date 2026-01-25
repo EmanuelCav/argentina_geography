@@ -37,5 +37,9 @@
     "aidsCorrectly": "Hints correctly",
     "exit": "Exit",
     "cancel": "CANCEL",
-    "sureExit": "Are you sure you want to exit?"
+    "sureExit": "Are you sure you want to exit?",
+    "language": "Language",
+    "select": "SELECT",
+    "selectLanguage": "Select a language",
+    "total": "TOTAL"
 }

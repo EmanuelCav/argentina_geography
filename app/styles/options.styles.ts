@@ -11,9 +11,9 @@ export const optionStyle = StyleSheet.create({
     },
 
     titleOption: {
-        fontSize: Dimensions.get("window").height / 41,
+        fontSize: Dimensions.get("window").height / 47,
         textAlign: 'center',
-        color: '#4ea6ad',
+        color: '#00ACC1',
         fontWeight: '600'
     },
 
@@ -21,7 +21,7 @@ export const optionStyle = StyleSheet.create({
         fontSize: Dimensions.get("window").height / 41,
         fontWeight: '500',
         marginTop: Dimensions.get("window").height / 92,
-        color: '#4ea6ad'
+        color: '#00ACC1'
     },
 
     containerAmountOptions: {
@@ -36,10 +36,39 @@ export const optionStyle = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         borderColor: '#00ACC1',
+        marginBottom: Dimensions.get("window").height / 47,
         borderStyle: 'solid',
         borderWidth: 2,
-        width: '66.66%',
+        width: '46%',
         borderRadius: 12
+    },
+
+    buttonOptionLanguage: {
+        padding: Dimensions.get("window").height / 74,
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderColor: '#00ACC1',
+        borderStyle: 'solid',
+        borderWidth: 2,
+        borderRadius: 12,
+        marginLeft: Dimensions.get("window").width / 37
+    },
+
+    textButtonOptionLanguage: {
+        color: "#00ACC1",
+        fontWeight: '600'
+    },
+
+    containerChangeLanguageOptions: {
+        height: '7%',
+        alignItems: "center",
+        flexDirection: 'row'
+    },
+
+    titleLanguage: {
+        fontSize: Dimensions.get("window").height / 47,
+        color: "#00ACC1",
+        fontWeight: '600'
     },
 
     textButtonOption: {
@@ -52,6 +81,64 @@ export const optionStyle = StyleSheet.create({
         fontSize: Dimensions.get("window").height / 41,
         color: '#00ACC1',
         fontWeight: '500'
+    },
+
+    gridButtons: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'space-between',
+    },
+
+    buttonSelectLanguage: {
+        width: '100%',
+        marginTop: Dimensions.get("window").height / 47,
+        padding: Dimensions.get("window").height / 74,
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderRadius: 12
+    },
+
+    buttonLanguage: {
+        width: '100%',
+        marginTop: Dimensions.get("window").height / 106,
+        padding: Dimensions.get("window").height / 74,
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderRadius: 12,
+        borderWidth: 2,
+        borderStyle: "solid",
+        borderColor: "#00ACC1"
+    },
+
+    textButtonSelectLanguage: {
+        fontSize: Dimensions.get("window").height / 41,
+        fontWeight: '500'
+    },
+
+    selectLanguageTitle: {
+        marginBottom: Dimensions.get("window").height / 47,
+        fontSize: Dimensions.get("window").height / 41,
+        color: "#00ACC1",
+        fontWeight: '500'
+    },
+
+    containerSelectLanguage: {
+        ...StyleSheet.absoluteFillObject,
+        zIndex: 20,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'rgba(0, 172, 193, 0.5)'
+    },
+
+    containSelectLanguage: {
+        width: '80%',
+        justifyContent: 'space-evenly',
+        alignItems: 'center',
+        borderColor: '#00ACC1',
+        backgroundColor: '#ffffff',
+        borderStyle: 'solid',
+        borderWidth: 3,
+        padding: Dimensions.get("window").height / 106
     }
 
 })

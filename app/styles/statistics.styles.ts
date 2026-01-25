@@ -3,7 +3,6 @@ import { Dimensions, StyleSheet } from "react-native";
 export const statiscsStyles = StyleSheet.create({
 
     containerHeaderStatistics: {
-        height: '10%',
         borderWidth: 1,
         borderColor: '#ffffff',
         borderStyle: 'solid',
@@ -25,13 +24,14 @@ export const statiscsStyles = StyleSheet.create({
     },
 
     categoryText: {
-        fontSize: Dimensions.get("window").height / 43,
+        fontSize: Dimensions.get("window").height / 57,
         color: '#ffffff',
-        fontWeight: '500'
+        fontWeight: 'bold',
+        marginBottom: Dimensions.get("window").height / 187
     },
 
     statisticText: {
-        fontSize: Dimensions.get("window").height / 51,
+        fontSize: Dimensions.get("window").height / 62,
         color: '#ffffff'
     }
 

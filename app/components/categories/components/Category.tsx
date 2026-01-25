@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { Text, Pressable, Dimensions, View } from 'react-native'
 import Checkbox from 'expo-checkbox'
 
@@ -5,7 +6,7 @@ import { categoriesStyle } from '../../../styles/categories.styles'
 
 import { CategoryPropsType } from '../../../types/props.types'
 
-const Category = ({ category, categoryAction }: CategoryPropsType) => {
+const Category = memo(({ category, categoryAction }: CategoryPropsType) => {
 
   const changeCategory = () => {
     categoryAction!(category.category)
@@ -19,7 +20,9 @@ const Category = ({ category, categoryAction }: CategoryPropsType) => {
       categoriesStyle.containerCategory
     ]} onPress={changeCategory}>
       <View style={{ flex: 1 }}>
-        <Text style={categoriesStyle.categoryText}>{category.category}</Text>
+        <Text adjustsFontSizeToFit style={categoriesStyle.categoryText}>
+          {category.category}
+        </Text>
       </View>
       <Checkbox
         value={category.isSelect}
@@ -29,6 +32,6 @@ const Category = ({ category, categoryAction }: CategoryPropsType) => {
       />
     </Pressable>
   )
-}
+})
 
 export default Category

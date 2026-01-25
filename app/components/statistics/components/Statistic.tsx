@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { View, Text } from 'react-native'
 import i18n from '../../../../i18n';
 
@@ -5,7 +6,7 @@ import { ICategory } from '../../../interface/Game'
 
 import { statiscsStyles } from '../../../styles/statistics.styles'
 
-const Statistic = ({ category }: { category: ICategory }) => {
+const Statistic = memo(({ category }: { category: ICategory }) => {
     return (
         <View style={statiscsStyles.containerStatistic}>
             <Text style={statiscsStyles.categoryText}>{category.category}</Text>
@@ -15,6 +16,6 @@ const Statistic = ({ category }: { category: ICategory }) => {
             </Text>
         </View>
     )
-}
+})
 
 export default Statistic

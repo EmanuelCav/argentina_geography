@@ -1,22 +1,23 @@
 import { ReactNode, createContext, useEffect, useReducer, useState } from 'react'
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { EXPO_STORAGE } from '@env';
+import * as RNIap from "expo-iap";
 
 import { IOptionUser, IPayment, IUser } from '../../interface/User'
 import { StackNavigation } from '../../types/props.types'
 
-import { initialState } from '../value/user.value'
+import { initialUserState } from '../value/user.value'
 import { ACTION_CATEGORY, CHANGE_HELPS, CORRECT_CATEGORY, COUNT_CATEGORY, INITIALIZE_STATE, PAYMENT, SELECT_CATEGORY, UPDATE_OPTIONS } from '../constants/user.const'
 import userReducer from '../reducer/user.reducer'
 
 import { HelpType } from '../../types/key.props'
 
-export const UserContext = createContext<IUser>(initialState)
+export const UserContext = createContext<IUser>(initialUserState)
 
 const UserGlobalContext = ({ children }: { children: ReactNode }) => {
 
-    const [state, dispatch] = useReducer(userReducer, initialState)
-    const [isInitialized, setIsInitialized] = useState<boolean>(false);
+    const [state, dispatch] = useReducer(userReducer, initialUserState)
+    const [isInitialized, setIsInitialized] = useState<boolean>(false)
     const [isFirstStart, setIsFirstStart] = useState<boolean>(false)
     const [isReviewed, setIsReviewed] = useState<boolean>(true)
 
@@ -40,6 +41,41 @@ const UserGlobalContext = ({ children }: { children: ReactNode }) => {
             persistState();
         }
     }, [state, isInitialized]);
+
+    useEffect(() => {
+
+        if (!isInitialized) return;
+
+        const restorePurchases = async () => {
+
+            try {
+
+                await RNIap.initConnection();
+
+                const purchases = await RNIap.getAvailablePurchases();
+
+                const hasRemoveAds = purchases.some(
+                    p => p.productId === "geo_ar_quitadds"
+                );
+
+                if (hasRemoveAds && state.isAdd) {
+                    dispatch({
+                        type: PAYMENT,
+                        payload: {
+                            isAdd: false,
+                            quantity: 0
+                        }
+                    });
+                }
+
+            } catch (error) {
+                console.log("Restore purchases error:", error);
+            }
+        }
+
+        restorePurchases()
+
+    }, [isInitialized])
 
     const optionsAction = (optionData: IOptionUser, navigation: StackNavigation) => {
 

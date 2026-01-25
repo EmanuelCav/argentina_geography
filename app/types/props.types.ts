@@ -1,10 +1,10 @@
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { SetStateAction } from "react";
+import { ActionDispatch, SetStateAction } from "react";
 import { RouteProp } from "@react-navigation/native";
 import { Product } from "expo-iap";
 
 import { IOptionUser } from "../interface/User";
-import { ICategory, IQuestion } from "../interface/Game";
+import { ICategory } from "../interface/Game";
 import { HelpType } from "./key.props";
 
 export type RouteType = {
@@ -34,7 +34,7 @@ export type CategoriesType = {
 
 export type Action = {
     type: string;
-    payload: any;
+    payload?: any;
 }
 
 export type ButtonMenuPropsType = {
@@ -61,9 +61,9 @@ export type AmountOptionsPropsType = {
 }
 
 export type ButtonOptionsPropsType = {
-    text: string;
-    amountOptions: number;
-    func: (number: number) => void;
+    value: number
+    onPress: (value: number) => void
+    amountOptions: number
 }
 
 export type ShowCategoriesPropsType = {
@@ -81,25 +81,20 @@ export type MenuPropsType = {
     navigation: StackNavigation;
     amountOptions: number;
     amountQuestions: number;
-    gameAction: (allQuestions: IQuestion[], categories: ICategory[], amountQuesions: number, amountOptions: number, navigation: StackNavigation, isConnection: boolean) => void;
-    handleChangeView: () => void;
+    gameAction: (categories: ICategory[], amountQuesions: number, amountOptions: number, navigation: StackNavigation, isConnection: boolean) => void;
     isConnection: boolean;
-    dispatch: any;
     categoryAllAction: (isSelect: boolean) => void;
 }
 
 export type GameStatisticsPropsType = {
     seconds: number;
-    minutes: number;
-    setSeconds: (seconds: number) => void;
-    setMinutes: (minutes: number) => void;
+    dispatch: ActionDispatch<[action: Action]>;
     questions: number;
     numberQuestion: number;
-    realSeconds: number; 
-    realMinutes: number;
-    isCorrect: boolean; 
-    isIncorrect: boolean; 
-    isFinish: boolean; 
+    realSeconds: number;
+    isCorrect: boolean;
+    isIncorrect: boolean;
+    isFinish: boolean;
     isPreFinish: boolean;
     helps: number;
     changeHelp: (type: HelpType) => void;
@@ -110,32 +105,27 @@ export type GameStatisticsPropsType = {
 
 export type TimePropsType = {
     seconds: number;
-    minutes: number;
-    setSeconds: (seconds: number) => void;
-    setMinutes: (minutes: number) => void;
-    realSeconds: number; 
-    realMinutes: number;
-    isCorrect: boolean; 
-    isIncorrect: boolean; 
-    isFinish: boolean; 
+    dispatch: ActionDispatch<[action: Action]>;
+    realSeconds: number;
+    isCorrect: boolean;
+    isIncorrect: boolean;
+    isFinish: boolean;
     isPreFinish: boolean;
 }
 
 export type QuestionGameStatisticsPropsType = {
-    questions: number, 
+    questions: number,
     numberQuestion: number
 }
 
 export type OptionPropsTypes = {
     option: string;
-    amountOptions: number;
     nextQuestion: (value: string) => void;
     disabled: boolean;
 }
 
 export type SectionOptionsPropsTypes = {
     options: string[]
-    amountOptions: number;
     nextQuestion: (value: string) => void;
     optionsHelped: string[];
     isHelped: boolean;
@@ -148,12 +138,11 @@ export type AnswerPropsType = {
 }
 
 export type FinishPropsType = {
-    seconds: number; 
-    minutes: number; 
-    corrects: number; 
+    seconds: number;
+    corrects: number;
     questions: number;
-    showErrors: () => void; 
-    continueHome : () => void;
+    showErrors: () => void;
+    continueHome: () => void;
     isGameError: boolean;
     isAdd: boolean;
     changeHelp: (type: HelpType) => void;
@@ -163,43 +152,51 @@ export type FinishPropsType = {
 }
 
 export type StatisticsFinishPropsType = {
-    seconds: number; 
-    minutes: number; 
-    corrects: number; 
+    seconds: number;
+    corrects: number;
     questions: number;
 }
 
 export type ActionsFinishPropsType = {
     areErrors: boolean;
-    showErrors: () => void; 
-    continueHome : () => void;
+    showErrors: () => void;
+    continueHome: () => void;
     isConnectionPlaying: boolean;
     isConnection: boolean;
 }
 
 export type ActionCategoryPropsType = {
-    text: string; 
+    text: string;
     changeAllCategory: (isSelect: boolean) => void;
     isSelect: boolean;
 }
 
 export type HelpsPropsType = {
-    isAnswered: boolean; 
-    helps: number; 
+    isAnswered: boolean;
+    helps: number;
     changeHelp: (type: HelpType) => void;
 }
 
 export type MenuTentPropsType = {
     handleBuy: (productId: Product) => void;
-    elements: Product[]
+    elements: Product[];
+    isAdd: boolean;
 }
 
 export type ElementTentPropsType = {
     handleBuy: (productId: Product) => void;
     element: Product;
+    index: number;
+    isAdd: boolean;
 }
 
 export type ShowExitPropsType = {
     continueHome: () => void;
     setIsExit: (isExit: boolean) => void;
+}
+
+export type SelectLanguagePropsType = {
+    setIsSelectLanguage: (isSelectLanguage: boolean) => void;
+    languageSelected: string;
+    setLanguageSelected: (languageSelected: string) => void;
 }

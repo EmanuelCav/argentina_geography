@@ -1,10 +1,11 @@
+import { memo } from 'react'
 import { View, Text, Image } from 'react-native'
 
 import { playingStyles } from '../../styles/playing.styles'
 
 import { IQuestion } from '../../interface/Game'
 
-const Question = ({ question }: { question: IQuestion }) => {
+const Question = memo(({ question }: { question: IQuestion }) => {
     return (
         <View style={[playingStyles.containerQuestion, {
             backgroundColor:
@@ -29,6 +30,6 @@ const Question = ({ question }: { question: IQuestion }) => {
             }
         </View>
     )
-}
+})
 
 export default Question

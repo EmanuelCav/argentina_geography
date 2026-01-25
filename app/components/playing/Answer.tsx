@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Text, Pressable, View } from 'react-native'
 import i18n from '../../../i18n';
 
@@ -7,7 +8,7 @@ import ResponseAnswer from './components/answer/ResponseAnswer'
 
 import { AnswerPropsType } from '../../types/props.types'
 
-const Answer = ({ answer, correctAnswer, continueGame }: AnswerPropsType) => {
+const Answer = memo(({ answer, correctAnswer, continueGame }: AnswerPropsType) => {
     return (
         <Pressable style={[playingStyles.containerAnswer, {
             borderColor: answer ? '#02c028' : '#ff0000',
@@ -36,6 +37,6 @@ const Answer = ({ answer, correctAnswer, continueGame }: AnswerPropsType) => {
             }
         </Pressable>
     )
-}
+})
 
 export default Answer

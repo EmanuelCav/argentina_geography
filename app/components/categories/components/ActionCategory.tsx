@@ -7,12 +7,14 @@ import { ActionCategoryPropsType } from '../../../types/props.types'
 const ActionCategory = ({ text, changeAllCategory, isSelect }: ActionCategoryPropsType) => {
   return (
     <Pressable style={({ pressed }) => [
-        {
-            backgroundColor: pressed ? '#32b2c2' : '#00ACC1'
-        },
-        categoriesStyle.buttonActionCategory
+      {
+        backgroundColor: pressed ? '#32b2c2' : '#00ACC1'
+      },
+      categoriesStyle.buttonActionCategory
     ]} onPress={() => changeAllCategory(isSelect)}>
-        <Text style={categoriesStyle.textButtonActionCategory}>{text}</Text>
+      <Text adjustsFontSizeToFit style={categoriesStyle.textButtonActionCategory}>
+        {text}
+      </Text>
     </Pressable>
   )
 }

@@ -30,7 +30,7 @@ export const playingStyles = StyleSheet.create({
     },
 
     textQuestion: {
-        fontSize: Dimensions.get("window").height / 47,
+        fontSize: Dimensions.get("window").height / 53,
         color: '#ffffff',
         fontWeight: '500',
         textAlign: 'center'
@@ -132,19 +132,15 @@ export const playingStyles = StyleSheet.create({
     },
 
     containerPreFinish: {
-        position: 'absolute',
-        top: 0,
-        left: 0,
+        ...StyleSheet.absoluteFillObject,
         zIndex: 20,
-        width: Dimensions.get("window").width,
-        height: Dimensions.get("window").height,
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: 'rgba(0, 172, 193, 0.5)'
     },
 
     containPreFinish: {
-        width: '66.66%',
+        width: '80%',
         height: '25%',
         justifyContent: 'space-evenly',
         alignItems: 'center',

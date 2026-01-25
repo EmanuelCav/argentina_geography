@@ -15,30 +15,26 @@ const ShowCategories = ({ categories, categoryAction }: ShowCategoriesPropsType)
     const [max, setMax] = useState<number>(8)
 
     const left = () => {
-        if (min < 8) {
-            return
-        }
-        
-        setMin(min - 8)
-        setMax(max - 8)
+        if (min < 8) return
+
+        setMin(prev => prev - 8)
+        setMax(prev => prev - 8)
     }
 
     const rigth = () => {
-        if (max >= categories.length) {
-            return
-        }
+        if (max >= categories.length) return
 
-        setMin(min + 8)
-        setMax(max + 8)
+        setMin(prev => prev + 8)
+        setMax(prev => prev + 8)
     }
 
     return (
         <View style={categoriesStyle.containerShowCategories}>
             <View style={categoriesStyle.containShowCategories}>
                 {
-                    categories.map((category: ICategory, index: number) => {
-                        return <Category category={category} categoryAction={categoryAction} key={index} />
-                    }).slice(min, max)
+                    categories.slice(min, max).map((category: ICategory) => {
+                        return <Category category={category} categoryAction={categoryAction} key={category.category} />
+                    })
                 }
             </View>
             <View style={categoriesStyle.containerActionCategories}>
