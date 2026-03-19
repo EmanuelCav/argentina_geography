@@ -84,7 +84,7 @@ export const initialUserState: IUser = {
         questions: 0,
         isImage: true
     }, {
-        category: "Lugares turísticos y emblemáticos",
+        category: "Rutas Nacionales",
         isSelect: false,
         corrects: 0,
         questions: 0,

@@ -175,7 +175,7 @@ const Playing = ({ navigation, route }: PlayingType) => {
     }, [state.flags.isCorrect])
 
     useEffect(() => {
-        if (state.flags.isHelped && route.params.isConnection) {
+        if (state.flags.isHelped) {
             handleHelp(helpType)
         }
     }, [state.flags.isHelped])

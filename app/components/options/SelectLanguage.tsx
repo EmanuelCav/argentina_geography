@@ -7,9 +7,9 @@ import { SelectLanguagePropsType } from "../../types/props.types";
 import { optionStyle } from "../../styles/options.styles";
 
 const LANGUAGES = [
+  { key: "en", label: "English" },
   { key: "es", label: "Español" },
   { key: "pt", label: "Português" },
-  { key: "en", label: "English" }
 ]
 
 const SelectLanguage = ({ setIsSelectLanguage, languageSelected, setLanguageSelected }: SelectLanguagePropsType) => {
@@ -19,7 +19,7 @@ const SelectLanguage = ({ setIsSelectLanguage, languageSelected, setLanguageSele
     try {
 
       i18n.locale = languageSelected
-      await AsyncStorage.setItem('language_ar', languageSelected)
+      await AsyncStorage.setItem('language', languageSelected)
       setIsSelectLanguage(false)
 
 
@@ -43,7 +43,7 @@ const SelectLanguage = ({ setIsSelectLanguage, languageSelected, setLanguageSele
           {LANGUAGES.map((lang) => (
             <Pressable key={lang.key} style={({ pressed }) => [
               {
-                backgroundColor: pressed ? '#00ACC1' : lang.key === languageSelected ? '#00ACC1' : "#ffffff"
+                backgroundColor: pressed ? '#32b2c2' : lang.key === languageSelected ? '#00ACC1' : "#ffffff"
               },
               optionStyle.buttonLanguage
             ]} onPress={() => {
@@ -57,7 +57,7 @@ const SelectLanguage = ({ setIsSelectLanguage, languageSelected, setLanguageSele
 
           <Pressable style={({ pressed }) => [
             {
-              backgroundColor: pressed ? '#00ACC1' : '#00ACC1'
+              backgroundColor: pressed ? '#32b2c2' : '#00ACC1'
             },
             optionStyle.buttonSelectLanguage
           ]} onPress={handleSelectLanguage}>

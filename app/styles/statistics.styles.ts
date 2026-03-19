@@ -26,7 +26,7 @@ export const statiscsStyles = StyleSheet.create({
     categoryText: {
         fontSize: Dimensions.get("window").height / 57,
         color: '#ffffff',
-        fontWeight: 'bold',
+        fontFamily: 'Inter-Bold',
         marginBottom: Dimensions.get("window").height / 187
     },
 

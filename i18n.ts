@@ -36,7 +36,7 @@ const getDeviceLanguage = () => {
 }
 
 export const initLanguage = async () => {
-    const savedLanguage = await AsyncStorage.getItem('language_ar')
+    const savedLanguage = await AsyncStorage.getItem('language')
 
     i18n.locale = normalizeLanguage(savedLanguage || getDeviceLanguage())
 }

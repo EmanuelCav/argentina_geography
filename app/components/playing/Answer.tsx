@@ -18,7 +18,7 @@ const Answer = memo(({ answer, correctAnswer, continueGame }: AnswerPropsType) =
             <ResponseAnswer answer={answer} />
             <Text style={[playingStyles.textAnswer, {
                 color: answer ? '#02c028' : '#ff0000',
-                fontWeight: 'bold'
+                fontFamily: 'Inter-Bold'
             }]}>{i18n.t("touchToContinue")}</Text>
             {
                 !answer &&

@@ -1,5 +1,6 @@
 import { memo } from 'react'
 import { Text, Pressable } from 'react-native'
+import i18n from '../../../../../i18n'
 
 import { playingStyles } from '../../../../styles/playing.styles'
 
@@ -10,10 +11,12 @@ const Option = memo(({ option, nextQuestion, disabled }: OptionPropsTypes) => {
     return (
         <Pressable style={({ pressed }) => [
             {
-                backgroundColor: pressed ? '#00ACC1' : `${disabled ? '#dddddd' : '#00ACC1'}`
+                backgroundColor: pressed ? '#32b2c2' : `${disabled ? '#dddddd' : '#00ACC1'}`
             },
             playingStyles.containerOption]} onPress={() => nextQuestion(option)} disabled={disabled}>
-            <Text adjustsFontSizeToFit style={playingStyles.textOption}>{option}</Text>
+            <Text adjustsFontSizeToFit style={playingStyles.textOption}>
+                {i18n.t(option, { defaultValue: option })}
+            </Text>
         </Pressable>
     )
 })

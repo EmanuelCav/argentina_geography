@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { StatusBar } from 'react-native';
+import { StatusBar, Text } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
+import * as Font from 'expo-font';
 import { initLanguage } from './i18n';
 
 import Home from "./app/screens/Home";
@@ -19,6 +20,11 @@ import GameGlobalContext from "./app/server/context/game.context";
 
 const Stack = createNativeStackNavigator();
 
+(Text as any).defaultProps = (Text as any).defaultProps || {};
+(Text as any).defaultProps.style = {
+  fontFamily: 'Inter-Regular',
+};
+
 export default function App() {
 
   const [appReady, setAppReady] = useState<boolean>(false)
@@ -27,6 +33,13 @@ export default function App() {
     const prepareApp = async () => {
 
       try {
+
+        await Font.loadAsync({
+          'Inter-Regular': require('./assets/fonts/Inter-Regular.ttf'),
+          'Inter-Medium': require('./assets/fonts/Inter-Medium.ttf'),
+          'Inter-SemiBold': require('./assets/fonts/Inter-SemiBold.ttf'),
+          'Inter-Bold': require('./assets/fonts/Inter-Bold.ttf')
+        });
 
         await initLanguage()
         await new Promise(resolve => setTimeout(resolve, 2000))

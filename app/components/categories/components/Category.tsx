@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import { Text, Pressable, Dimensions, View } from 'react-native'
 import Checkbox from 'expo-checkbox'
+import i18n from '../../../../i18n'
 
 import { categoriesStyle } from '../../../styles/categories.styles'
 
@@ -21,7 +22,7 @@ const Category = memo(({ category, categoryAction }: CategoryPropsType) => {
     ]} onPress={changeCategory}>
       <View style={{ flex: 1 }}>
         <Text adjustsFontSizeToFit style={categoriesStyle.categoryText}>
-          {category.category}
+          {i18n.t(category.category, { defaultValue: category.category })}
         </Text>
       </View>
       <Checkbox

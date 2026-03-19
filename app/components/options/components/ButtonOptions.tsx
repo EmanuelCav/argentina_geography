@@ -11,7 +11,7 @@ const ButtonOptions = memo(({ value, onPress, amountOptions }: ButtonOptionsProp
             style={({ pressed }) => [
                 {
                     backgroundColor: pressed
-                        ? '#00ACC1'
+                        ? '#32b2c2'
                         : value === amountOptions
                             ? '#00ACC1'
                             : '#ffffff',

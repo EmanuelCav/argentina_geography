@@ -32,14 +32,14 @@ export const playingStyles = StyleSheet.create({
     textQuestion: {
         fontSize: Dimensions.get("window").height / 53,
         color: '#ffffff',
-        fontWeight: '500',
+        fontFamily: 'Inter-Medium',
         textAlign: 'center'
     },
 
     textQuestionText: {
         fontSize: Dimensions.get("window").height / 37,
         color: '#ffffff',
-        fontWeight: '500',
+        fontFamily: 'Inter-Medium',
         textAlign: 'center'
     },
 
@@ -66,7 +66,7 @@ export const playingStyles = StyleSheet.create({
     textGameStatistics: {
         fontSize: Dimensions.get("window").height / 47,
         color: '#00ACC1',
-        fontWeight: '500'
+        fontFamily: 'Inter-Medium'
     },
 
     containerOptions: {
@@ -105,7 +105,7 @@ export const playingStyles = StyleSheet.create({
 
     textOption: {
         color: '#ffffff',
-        fontWeight: '500',
+        fontFamily: 'Inter-Medium',
         textAlign: 'center'
     },
 
@@ -120,7 +120,7 @@ export const playingStyles = StyleSheet.create({
     },
 
     textAnswer: {
-        fontSize: Dimensions.get("window").height / 46,
+        fontSize: Dimensions.get("window").height / 52,
         textAlign: 'center'
     },
 
@@ -152,8 +152,8 @@ export const playingStyles = StyleSheet.create({
     },
 
     textPreFinish: {
-        fontSize: Dimensions.get("window").height / 41,
-        fontWeight: '600',
+        fontSize: Dimensions.get("window").height / 47,
+        fontFamily: 'Inter-SemiBold',
         color: '#00ACC1',
         textAlign: 'center',
         marginTop: Dimensions.get("window").height / 92
@@ -190,9 +190,9 @@ export const playingStyles = StyleSheet.create({
     },
 
     textButtonFinish: {
-        fontSize: Dimensions.get("window").height / 41,
+        fontSize: Dimensions.get("window").height / 47,
         color: '#ffffff',
-        fontWeight: '500'
+        fontFamily: 'Inter-Medium'
     },
 
     containerStatisticsFinish: {
@@ -237,7 +237,7 @@ export const playingStyles = StyleSheet.create({
     textStatisticGame: {
         color: '#ffffff',
         fontSize: Dimensions.get("window").height / 48,
-        fontWeight: '500'
+        fontFamily: 'Inter-Medium'
     },
 
     textHelpGame: {
@@ -268,7 +268,7 @@ export const playingStyles = StyleSheet.create({
     helpText: {
         color: '#ffffff',
         fontSize: Dimensions.get("window").height / 48,
-        fontWeight: '500'
+        fontFamily: 'Inter-Medium'
     },
 
     containStatisticGame: {

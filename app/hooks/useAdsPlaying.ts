@@ -12,12 +12,8 @@ import { EXPO_INTERSTITIAL, EXPO_RECOMPESADO } from '@env'
 const interstitialId = __DEV__ ? TestIds.INTERSTITIAL : EXPO_INTERSTITIAL
 const rewardedId = __DEV__ ? TestIds.REWARDED : EXPO_RECOMPESADO
 
-const interstitial = InterstitialAd.createForAdRequest(interstitialId, {
-    keywords: ['fashion', 'clothing']
-})
-const rewarded = RewardedAd.createForAdRequest(rewardedId, {
-    keywords: ['fashion', 'clothing']
-})
+const interstitial = InterstitialAd.createForAdRequest(interstitialId)
+const rewarded = RewardedAd.createForAdRequest(rewardedId)
 
 export const useAdsPlaying = () => {
 

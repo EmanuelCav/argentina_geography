@@ -1,5 +1,6 @@
 import { memo } from 'react'
 import { View, Text, Image } from 'react-native'
+import i18n from '../../../i18n'
 
 import { playingStyles } from '../../styles/playing.styles'
 
@@ -12,7 +13,7 @@ const Question = memo(({ question }: { question: IQuestion }) => {
                 (question.question === "¿Qué bandera se encuentra en la imagen?" || question.question === "¿Qué escudo se encuentra en la imagen?" || question.question === "¿Dónde nos encontramos?") ? "#494949" : "#00ACC1"
         }]}>
             <View style={playingStyles.containerMainQuestion}>
-                <Text style={playingStyles.textQuestion}>{question.question}</Text>
+                <Text style={playingStyles.textQuestion}>{i18n.t(question.question, { defaultValue: question.question })}</Text>
             </View>
             {
                 question.image ? (
@@ -23,7 +24,7 @@ const Question = memo(({ question }: { question: IQuestion }) => {
                 ) : (
                     <View style={playingStyles.containerImageQuestion}>
                         <Text style={playingStyles.textQuestionText}>
-                            {question.text}
+                            {i18n.t(question.text!, { defaultValue: question.text })}
                         </Text>
                     </View>
                 )

@@ -14,12 +14,12 @@ export const optionStyle = StyleSheet.create({
         fontSize: Dimensions.get("window").height / 47,
         textAlign: 'center',
         color: '#00ACC1',
-        fontWeight: '600'
+        fontFamily: 'Inter-SemiBold'
     },
 
     textAlertAmountQuestion: {
         fontSize: Dimensions.get("window").height / 41,
-        fontWeight: '500',
+        fontFamily: 'Inter-Medium',
         marginTop: Dimensions.get("window").height / 92,
         color: '#00ACC1'
     },
@@ -56,7 +56,7 @@ export const optionStyle = StyleSheet.create({
 
     textButtonOptionLanguage: {
         color: "#00ACC1",
-        fontWeight: '600'
+        fontFamily: 'Inter-SemiBold'
     },
 
     containerChangeLanguageOptions: {
@@ -68,19 +68,19 @@ export const optionStyle = StyleSheet.create({
     titleLanguage: {
         fontSize: Dimensions.get("window").height / 47,
         color: "#00ACC1",
-        fontWeight: '600'
+        fontFamily: 'Inter-SemiBold'
     },
 
     textButtonOption: {
         fontSize: Dimensions.get("window").height / 41,
         color: '#ffffff',
-        fontWeight: '500'
+        fontFamily: 'Inter-Medium'
     },
 
     textButtonOptionNotSelected: {
         fontSize: Dimensions.get("window").height / 41,
         color: '#00ACC1',
-        fontWeight: '500'
+        fontFamily: 'Inter-Medium'
     },
 
     gridButtons: {
@@ -95,7 +95,9 @@ export const optionStyle = StyleSheet.create({
         padding: Dimensions.get("window").height / 74,
         justifyContent: 'center',
         alignItems: 'center',
-        borderRadius: 12
+        borderRadius: 12,
+        borderWidth: 2,
+        borderColor: '#00ACC1'
     },
 
     buttonLanguage: {
@@ -112,14 +114,15 @@ export const optionStyle = StyleSheet.create({
 
     textButtonSelectLanguage: {
         fontSize: Dimensions.get("window").height / 41,
-        fontWeight: '500'
+        fontFamily: 'Inter-Medium',
+        color: "#ffffff"
     },
 
     selectLanguageTitle: {
         marginBottom: Dimensions.get("window").height / 47,
         fontSize: Dimensions.get("window").height / 41,
         color: "#00ACC1",
-        fontWeight: '500'
+        fontFamily: 'Inter-Medium'
     },
 
     containerSelectLanguage: {
