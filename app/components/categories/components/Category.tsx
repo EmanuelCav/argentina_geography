@@ -29,7 +29,7 @@ const Category = memo(({ category, categoryAction }: CategoryPropsType) => {
         value={category.isSelect}
         style={{ padding: Dimensions.get("window").height / 92.5 }}
         onValueChange={changeCategory}
-        color={"#028696"}
+        color={"#54e0f0"}
       />
     </Pressable>
   )
