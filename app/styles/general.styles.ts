@@ -7,6 +7,11 @@ export const generalStyles = StyleSheet.create({
         backgroundColor: '#B3E5FC'
     },
 
+    containerNative: {
+        height: '10%',
+        width: '100%',
+    },
+
     containerBanner: {
         height: '10%',
         width: '100%',

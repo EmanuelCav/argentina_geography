@@ -2,7 +2,7 @@
   "expo": {
     "name": "Mapa de Argentina Quiz",
     "slug": "GeografiaDeArgentina",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": false,
@@ -19,7 +19,7 @@
     },
     "android": {
       "package": "com.geografiadeargentina.aprendegeografiaargentina",
-      "versionCode": 22,
+      "versionCode": 23,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
@@ -39,7 +39,10 @@
         {
           "androidAppId": "ca-app-pub-8789796567862358~4973134195"
         }
-      ]
+      ],
+      "expo-build-properties",
+      "expo-font",
+      "expo-web-browser"
     ],
     "extra": {
       "eas": {
