@@ -3,7 +3,7 @@ import { Reducer } from "react";
 import { IUser } from "../../interface/User";
 import { Action } from "../../types/props.types";
 
-import { SELECT_CATEGORY, UPDATE_OPTIONS, INITIALIZE_STATE, ACTION_CATEGORY, CHANGE_HELPS, PAYMENT, CORRECT_CATEGORY, COUNT_CATEGORY } from "../constants/user.const";
+import { UPDATE_OPTIONS, INITIALIZE_STATE, CHANGE_HELPS, PAYMENT, RECORD_TOPIC_ANSWER, SET_HELPS } from "../constants/user.const";
 
 const userReducer: Reducer<IUser, Action> = (state: IUser, action: Action) => {
 
@@ -18,58 +18,53 @@ const userReducer: Reducer<IUser, Action> = (state: IUser, action: Action) => {
                 amountQuestions: action.payload.amountQuestions
             }
 
-        case SELECT_CATEGORY:
-            return {
-                ...state,
-                categories: state.categories.map((c) => c.category === action.payload ? {
-                    category: c.category,
-                    corrects: c.corrects,
-                    questions: c.questions,
-                    isSelect: !c.isSelect,
-                    isImage: c.isImage
-                } : c)
+        case RECORD_TOPIC_ANSWER: {
+            const { category, isCorrect, isImage = false } = action.payload;
+            const currentTopics = state.categories ?? [];
+
+            const exists = currentTopics.some(
+                (t) => t.category === category
+            );
+
+            if (!exists) {
+                return {
+                    ...state,
+                    categories: [
+                        ...currentTopics,
+                        {
+                            category,
+                            questions: 1,
+                            corrects: isCorrect ? 1 : 0,
+                            isImage
+                        }
+                    ]
+                };
             }
 
-        case CORRECT_CATEGORY:
             return {
                 ...state,
-                categories: state.categories.map((c) => c.category === action.payload ? {
-                    category: c.category,
-                    isSelect: c.isSelect,
-                    corrects: c.corrects + 1,
-                    questions: c.questions,
-                    isImage: c.isImage
-                } : c)
-            }
-
-        case COUNT_CATEGORY:
-            return {
-                ...state,
-                categories: state.categories.map((c) => c.category === action.payload ? {
-                    category: c.category,
-                    isSelect: c.isSelect,
-                    corrects: c.corrects,
-                    questions: c.questions + 1,
-                    isImage: c.isImage
-                } : c)
-            }
-
-        case ACTION_CATEGORY:
-            return {
-                ...state,
-                categories: state.categories.map((c) => c.isSelect !== action.payload ? {
-                    category: c.category,
-                    corrects: c.corrects,
-                    questions: c.questions,
-                    isSelect: action.payload,
-                    isImage: c.isImage
-                } : c)
-            }
+                categories: currentTopics.map((t) =>
+                    t.category === category
+                        ? {
+                            ...t,
+                            questions: t.questions + 1,
+                            corrects: t.corrects + (isCorrect ? 1 : 0)
+                        }
+                        : t
+                )
+            };
+        }
 
         case CHANGE_HELPS:
             return {
                 ...state,
                 helps: state.helps + action.payload
+            }
+
+        case SET_HELPS:
+            return {
+                ...state,
+                helps: action.payload
             }
 
         case PAYMENT:

@@ -1,6 +1,6 @@
 import { Text } from 'react-native'
 
-import { QuestionGameStatisticsPropsType } from '../../../../types/props.types'
+import { QuestionGameStatisticsPropsType } from '../../../../types/game.types'
 
 import { playingStyles } from '../../../../styles/playing.styles'
 

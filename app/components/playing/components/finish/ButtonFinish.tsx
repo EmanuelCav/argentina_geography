@@ -2,7 +2,7 @@ import { Pressable, Text } from 'react-native'
 
 import { playingStyles } from '../../../../styles/playing.styles'
 
-import { ButtonMenuPropsType } from '../../../../types/props.types'
+import { ButtonMenuPropsType } from '../../../../types/game.types'
 
 const ButtonFinish = ({ text, func }: ButtonMenuPropsType) => {
     return (

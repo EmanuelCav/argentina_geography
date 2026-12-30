@@ -1,26 +1,42 @@
 import { View, Text } from 'react-native'
-import i18n from '../../../../../i18n'
 
-import { StatisticsFinishPropsType } from '../../../../types/props.types'
+import { StatisticsFinishPropsType } from '../../../../types/game.types'
 
 import { playingStyles } from '../../../../styles/playing.styles'
 
 import { formatTime } from '../../../../helper/playing'
 
-const StatisticsFinish = ({ seconds, questions, corrects }: StatisticsFinishPropsType) => {
+const StatisticsFinish = ({ seconds, questions, corrects, t, earnedPoints, isNewRecord, user, isConnectionPlaying }: StatisticsFinishPropsType) => {
     return (
         <View style={playingStyles.containerStatisticsFinish}>
             <Text style={playingStyles.textPreFinish}>
-                {i18n.t("amountQuestionsStatistic")}: {questions}
+                {t("amountQuestionsStatistic")}: {questions}
             </Text>
 
             <Text style={playingStyles.textPreFinish}>
-                {i18n.t("correctsAnswer")}: {corrects}
+                {t("correctsAnswer")}: {corrects}
             </Text>
 
             <Text style={playingStyles.textPreFinish}>
-                {i18n.t("time")}: {formatTime(seconds)}
+                {t("time")}: {formatTime(seconds)}
             </Text>
+
+            {
+                isConnectionPlaying && user &&
+                <>
+                    <Text style={playingStyles.textPreFinish}>
+                        {t("pointsEarned")}: +{earnedPoints} xp
+                    </Text>
+
+                    {
+                        isNewRecord && (
+                            <Text style={playingStyles.textPreFinish}>
+                                {t("newRecord")}
+                            </Text>
+                        )}
+                </>
+            }
+
         </View>
     )
 }

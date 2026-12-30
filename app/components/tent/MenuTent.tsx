@@ -2,17 +2,17 @@ import { View } from 'react-native'
 
 import ElementTent from './components/ElementTent'
 
-import { MenuTentPropsType } from '../../types/props.types';
+import { MenuStorePropsType } from '../../types/tent.types';
 
 import { tentStyle } from '../../styles/tent.styles';
 
-const MenuTent = ({ elements, handleBuy, isAdd }: MenuTentPropsType) => {
+const MenuTent = ({ elements, handleBuy, isAdd, t }: MenuStorePropsType) => {
 
     return (
         <View style={tentStyle.containerMenuTent}>
             {
                 elements.map((element, index) => {
-                    return <ElementTent handleBuy={handleBuy} element={element} isAdd={isAdd} index={index} key={element.id} />
+                    return <ElementTent handleBuy={handleBuy} element={element} isAdd={isAdd} index={index} t={t} key={element.id} />
                 })
             }
         </View>

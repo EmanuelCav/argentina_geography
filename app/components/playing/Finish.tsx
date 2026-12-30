@@ -1,15 +1,15 @@
 import { View, Text, Modal } from 'react-native'
-import i18n from '../../../i18n';
 
 import { playingStyles } from '../../styles/playing.styles'
 
-import { FinishPropsType } from '../../types/props.types'
+import { FinishPropsType } from '../../types/game.types'
 
 import StatisticsFinish from './components/finish/StatisticsFinish'
 import ActionsFinish from './components/finish/ActionsFinish'
 import HelpAdd from './components/finish/HelpAdd'
 
-const Finish = ({ seconds, corrects, questions, showErrors, continueHome, isGameError, isAdd, changeHelp, isConnection, isRecompensadoLoaded, isConnectionPlaying }: FinishPropsType) => {
+const Finish = ({ seconds, corrects, questions, showErrors, continueHome, isGameError, isAdd, changeHelp,
+    isConnection, isRecompensadoLoaded, isConnectionPlaying, t, earnedPoints, isNewRecord, user }: FinishPropsType) => {
     return (
         <Modal
             visible
@@ -21,20 +21,22 @@ const Finish = ({ seconds, corrects, questions, showErrors, continueHome, isGame
                     {
                         isGameError ?
                             <View style={playingStyles.containerStatisticsFinish}>
-                                <Text style={playingStyles.textPreFinish}>{i18n.t("successfulReview")}</Text>
+                                <Text style={playingStyles.textPreFinish}>{t("successfulReview")}</Text>
                             </View>
                             :
-                            <StatisticsFinish seconds={seconds} questions={questions} corrects={corrects} />
+                            <StatisticsFinish seconds={seconds} questions={questions} corrects={corrects} t={t}
+                                earnedPoints={earnedPoints} isConnectionPlaying={isConnectionPlaying} isNewRecord={isNewRecord} user={user} />
                     }
                     {
                         isConnectionPlaying && isRecompensadoLoaded && <>
                             {
-                                !isAdd ? <HelpAdd changeHelp={changeHelp} />
-                                    : <Text style={playingStyles.textPreFinish}>{i18n.t("aidDelivered")}</Text>
+                                !isAdd ? <HelpAdd changeHelp={changeHelp} t={t} />
+                                    : <Text style={playingStyles.textPreFinish}>{t("aidDelivered")}</Text>
                             }
                         </>
                     }
-                    <ActionsFinish areErrors={corrects < questions} showErrors={showErrors} continueHome={continueHome} isConnectionPlaying={isConnectionPlaying} isConnection={isConnection} />
+                    <ActionsFinish areErrors={corrects < questions} showErrors={showErrors} t={t}
+                        continueHome={continueHome} isConnectionPlaying={isConnectionPlaying} isConnection={isConnection} />
                 </View>
             </View>
         </Modal>

@@ -2,15 +2,10 @@
   "expo": {
     "name": "Mapa de Argentina Quiz",
     "slug": "GeografiaDeArgentina",
-    "version": "1.2.2",
+    "scheme": "geographyargentina",
+    "version": "1.2.3",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": false,
-    "splash": {
-      "image": "./assets/splash.png",
-      "backgroundColor": "#00ACC1",
-      "resizeMode": "contain"
-    },
     "assetBundlePatterns": [
       "**/*"
     ],
@@ -19,15 +14,14 @@
     },
     "android": {
       "package": "com.geografiadeargentina.aprendegeografiaargentina",
-      "versionCode": 23,
+      "versionCode": 24,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
       "permissions": [
         "com.android.vending.BILLING"
-      ],
-      "edgeToEdgeEnabled": true
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -37,12 +31,32 @@
       [
         "react-native-google-mobile-ads",
         {
-          "androidAppId": "ca-app-pub-8789796567862358~4973134195"
+          "androidAppId": "ca-app-pub-8789796567862358~4973134195",
+          "delayAppMeasurementInit": true
         }
       ],
-      "expo-build-properties",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "-keep class com.google.android.gms.internal.consent_sdk.** { *; }\n-keep class androidx.work.impl.WorkDatabase_Impl { <init>(); }\n-keep class androidx.work.impl.** { *; }\n-keep class androidx.room.** { *; }\n-dontwarn androidx.work.impl.**\n-dontwarn androidx.room.**"
+          }
+        }
+      ],
       "expo-font",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#00ACC1",
+          "image": "./assets/splash.png",
+          "resizeMode": "contain"
+        }
+      ],
+      "expo-status-bar",
+      "expo-localization",
+      "expo-image",
+      "@react-native-google-signin/google-signin"
     ],
     "extra": {
       "eas": {

@@ -35,10 +35,6 @@ const playingReducer: Reducer<PlayingState, Action> = (state: PlayingState, acti
         case PlayingConstants.RESTART_ACTIONS_QUESTION:
             return {
                 ...state,
-                time: {
-                    ...state.time,
-                    realSeconds: state.time.seconds,
-                },
                 flags: {
                     ...state.flags,
                     isHelped: false
@@ -59,7 +55,8 @@ const playingReducer: Reducer<PlayingState, Action> = (state: PlayingState, acti
                 ...state,
                 flags: {
                     ...state.flags,
-                    isFinish: action.payload
+                    isFinish: action.payload,
+                    isPreFinish: false
                 }
             }
 
@@ -70,10 +67,6 @@ const playingReducer: Reducer<PlayingState, Action> = (state: PlayingState, acti
                     ...state.flags,
                     isCorrect: false,
                     isIncorrect: false
-                },
-                time: {
-                    ...state.time,
-                    realSeconds: 0
                 },
                 progress: {
                     ...state.progress,

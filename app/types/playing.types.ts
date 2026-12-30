@@ -3,7 +3,6 @@ import { IQuestion } from "../interface/Game"
 export type PlayingState = {
     time: {
         seconds: number;
-        realSeconds: number;
     };
     progress: {
         numberQuestion: number;

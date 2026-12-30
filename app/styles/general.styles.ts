@@ -12,6 +12,32 @@ export const generalStyles = StyleSheet.create({
         width: '100%',
     },
 
+    containCenter: {
+        flex: 1,
+        width: '100%',
+        justifyContent: 'center',
+        alignItems: 'center',
+        flexDirection: 'row'
+    },
+
+    containerUserCard: {
+        height: '22%',
+        backgroundColor: '#00ACC1',
+        padding: 12,
+        justifyContent: 'space-between',
+        alignItems: 'flex-start',
+        flexDirection: 'column',
+        borderRadius: 12,
+        shadowColor: "#ffffff",
+        shadowOffset: {
+            width: 0,
+            height: 3,
+        },
+        shadowOpacity: 0.29,
+        shadowRadius: 4.65,
+        elevation: 8,
+    },
+
     containerBanner: {
         height: '10%',
         width: '100%',
@@ -49,6 +75,23 @@ export const generalStyles = StyleSheet.create({
         fontSize: Dimensions.get("window").height / 41,
         color: '#ffffff',
         fontFamily: 'Inter-Medium'
-    }
+    },
+
+    containerComeback: {
+        height: '6%',
+        padding: 10
+    },
+
+    buttonComeback: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        alignSelf: 'flex-start'
+    },
+
+    textComeback: {
+        marginLeft: 5,
+        fontSize: 16,
+        color: "#00ACC1"
+    },
 
 })

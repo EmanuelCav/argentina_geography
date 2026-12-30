@@ -132,7 +132,7 @@ export const playingStyles = StyleSheet.create({
     },
 
     containerPreFinish: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         zIndex: 20,
         justifyContent: 'center',
         alignItems: 'center',

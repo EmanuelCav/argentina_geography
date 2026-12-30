@@ -9,6 +9,7 @@ import { initialGameState } from '../value/game.value'
 import { GENERATE_GAME, LOADING } from '../constants/game.const'
 
 import { generateGame, generateQuestions } from '../../helper/game'
+import { prefetchImage } from '../../helper/image';
 
 export const GameContext = createContext<IGame>(initialGameState)
 
@@ -17,21 +18,51 @@ const GameGlobalContext = ({ children }: { children: ReactNode }) => {
     const [state, dispatch] = useReducer(gameReducer, initialGameState)
     const questionsRef = useRef<IQuestion[]>(allQuestions)
 
-    const gameAction = (categories: ICategory[], amountQuestions: number, amountOptions: number, navigation: StackNavigation, isConnection: boolean) => {
+    const gameAction = async (
+        categories: ICategory[],
+        amountQuestions: number,
+        amountOptions: number,
+        navigation: StackNavigation,
+        isConnection: boolean,
+    ) => {
 
-        dispatch({ type: LOADING, payload: true })
+        dispatch({ type: LOADING, payload: true });
 
-        const questionsConnection = isConnection ? questionsRef.current : questionsRef.current.filter(q => !q.image)
+        try {
 
-        const questions = generateQuestions(questionsConnection, categories, amountQuestions)
+            const questionsConnection = isConnection
+                ? questionsRef.current
+                : questionsRef.current.filter(q => !q.image);
 
-        const game = generateGame(questions, questionsConnection, amountOptions)
+            const questions = generateQuestions(
+                questionsConnection,
+                categories,
+                amountQuestions
+            );
 
-        dispatch({ type: GENERATE_GAME, payload: game })
-        dispatch({ type: LOADING, payload: false })
+            const game = generateGame(
+                questions,
+                questionsConnection,
+                amountOptions
+            );
 
-        navigation.replace('Playing', { isConnection })
-    }
+            if (game[0]?.image) {
+                await prefetchImage(game[0].image);
+            }
+
+            dispatch({ type: GENERATE_GAME, payload: game });
+
+            navigation.replace('Playing', { isConnection });
+
+        } catch (error) {
+
+            console.log(error);
+            navigation.replace('Home');
+
+        } finally {
+            dispatch({ type: LOADING, payload: false });
+        }
+    };
 
     return (
         <GameContext.Provider value={{ ...state, gameAction, dispatch }}>

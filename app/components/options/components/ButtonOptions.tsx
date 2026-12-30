@@ -1,7 +1,7 @@
 import { memo } from 'react'
 import { Pressable, Text } from 'react-native'
 
-import { ButtonOptionsPropsType } from '../../../types/props.types'
+import { ButtonOptionsPropsType } from '../../../types/settings.types'
 
 import { optionStyle } from '../../../styles/options.styles'
 

@@ -1,14 +1,15 @@
 import { View, Text, Pressable } from "react-native"
-import i18n from "../../../i18n"
+
+import { ChangeLanguageOptionsPropsType } from "../../types/settings.types"
 
 import { optionStyle } from "../../styles/options.styles"
 
-const ChangeLanguageOptions = ({ handleSelectLanguage }: { handleSelectLanguage: () => void }) => {
+const ChangeLanguageOptions = ({ handleSelectLanguage, t, language }: ChangeLanguageOptionsPropsType) => {
 
     return (
         <View style={optionStyle.containerChangeLanguageOptions}>
             <Text style={optionStyle.titleLanguage}>
-                {i18n.t("language")}:
+                {t("language")}:
             </Text>
 
             <Pressable style={({ pressed }) => [
@@ -18,7 +19,7 @@ const ChangeLanguageOptions = ({ handleSelectLanguage }: { handleSelectLanguage:
                 optionStyle.buttonOptionLanguage
             ]} onPress={handleSelectLanguage}>
                 <Text style={optionStyle.textButtonOptionLanguage}>
-                    {i18n.locale.toUpperCase()}
+                    {language.toUpperCase()}
                 </Text>
             </Pressable>
         </View>

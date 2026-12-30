@@ -1,17 +1,32 @@
 import { Dimensions, StyleSheet } from "react-native";
 
-export const statiscsStyles = StyleSheet.create({
+export const statisticsStyles = StyleSheet.create({
 
     containerHeaderStatistics: {
         borderWidth: 1,
         borderColor: '#ffffff',
         borderStyle: 'solid',
         padding: Dimensions.get("window").height / 106,
-        backgroundColor: '#00ACC1'
+        backgroundColor: '#00ACC1',
+        marginTop: 12,
+        borderRadius: 14
+    },
+
+    statisticsListEmpty: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+
+    textStatisticsListEmpty: {
+        color: "#00ACC1",
+        fontSize: 16,
+        textAlign: 'center'
     },
 
     containerBodyStatistics: {
-        flex: 1
+        flex: 1,
+        marginTop: 7
     },
 
     containerStatistic: {

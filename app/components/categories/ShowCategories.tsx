@@ -1,49 +1,91 @@
-import { useState } from "react";
-import { Dimensions, View, Text } from 'react-native'
-import { AntDesign } from '@expo/vector-icons'
+import { useMemo, useState } from "react";
+import { useWindowDimensions, View, Text } from "react-native";
+import { AntDesign } from "@expo/vector-icons";
 
-import { categoriesStyle } from '../../styles/categories.styles'
+import { categoriesStyle } from "../../styles/categories.styles";
 
-import { ICategory } from '../../interface/Game'
-import { ShowCategoriesPropsType } from "../../types/props.types";
+import { ShowCategoriesPropsType } from "../../types/categories.types";
 
-import Category from './components/Category'
+import Category from "./components/Category";
 
-const ShowCategories = ({ categories, categoryAction }: ShowCategoriesPropsType) => {
+const PAGE_SIZE = 8;
 
-    const [min, setMin] = useState<number>(0)
-    const [max, setMax] = useState<number>(8)
+const ShowCategories = ({
+    categories,
+    topicsSelected,
+    t,
+    handleTopicSelect,
+    isConnection
+}: ShowCategoriesPropsType) => {
+
+    const [page, setPage] = useState(0);
+
+    const { height } = useWindowDimensions();
+    const selectedCount = useMemo(() => topicsSelected.length, [topicsSelected.length])
+
+    const topics = useMemo(() => {
+        if (!isConnection) {
+            return categories.filter((c) => !c.isImage)
+        }
+
+        return categories
+
+    }, [isConnection])
+
+    const totalPages = Math.ceil(topics.length / PAGE_SIZE);
+    const start = page * PAGE_SIZE;
 
     const left = () => {
-        if (min < 8) return
+        setPage(prev => Math.max(0, prev - 1));
+    };
 
-        setMin(prev => prev - 8)
-        setMax(prev => prev - 8)
-    }
-
-    const rigth = () => {
-        if (max >= categories.length) return
-
-        setMin(prev => prev + 8)
-        setMax(prev => prev + 8)
-    }
+    const right = () => {
+        setPage(prev => Math.min(totalPages - 1, prev + 1));
+    };
 
     return (
         <View style={categoriesStyle.containerShowCategories}>
+            <Text style={categoriesStyle.textAmountTopics}>
+                {t("amount_topics")}: {selectedCount}
+            </Text>
+
             <View style={categoriesStyle.containShowCategories}>
-                {
-                    categories.slice(min, max).map((category: ICategory) => {
-                        return <Category category={category} categoryAction={categoryAction} key={category.category} />
-                    })
-                }
+                {topics.slice(start, start + PAGE_SIZE).map(category => (
+                    <Category
+                        key={category.category}
+                        category={category}
+                        isSelected={topicsSelected.some(
+                            topic => topic.category === category.category
+                        )}
+                        topicsSelected={topicsSelected}
+                        handleTopicSelect={handleTopicSelect}
+                        checkboxPadding={height / 92.5}
+                        t={t}
+                    />
+                ))}
             </View>
+
             <View style={categoriesStyle.containerActionCategories}>
-                <AntDesign name="caret-left" color={min < 8 ? '#88ccd1' : '#00ACC1'} size={Dimensions.get("window").height / 28} onPress={left} />
-                <Text style={categoriesStyle.categoryTextAction}>{max / 8}/{Math.ceil(categories.length / (max - min))}</Text>
-                <AntDesign name="caret-right" color={max >= categories.length ? '#88ccd1' : '#00ACC1'} size={Dimensions.get("window").height / 28} onPress={rigth} />
+                <AntDesign
+                    name="caret-left"
+                    color={page === 0 ? "#88ccd1" : "#00ACC1"}
+                    size={height / 28}
+                    onPress={left}
+                />
+
+                <Text style={categoriesStyle.categoryTextAction}>
+                    {page + 1}/{totalPages}
+                </Text>
+
+                <AntDesign
+                    name="caret-right"
+                    color={page >= totalPages - 1 ? "#88ccd1" : "#00ACC1"}
+                    size={height / 28}
+                    onPress={right}
+                />
             </View>
         </View>
-    )
-}
+    );
+};
 
-export default ShowCategories
+export default ShowCategories;

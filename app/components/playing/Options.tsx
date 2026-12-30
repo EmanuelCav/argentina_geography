@@ -1,18 +1,43 @@
+import { memo, useMemo } from 'react'
 import { View } from 'react-native'
-
-import { playingStyles } from '../../styles/playing.styles'
 
 import SectionOptions from './components/options/SectionOptions'
 
-import { SectionOptionsPropsTypes } from '../../types/props.types'
+import { OptionsPropsTypes } from '../../types/game.types'
 
-const Options = ({ options, nextQuestion, optionsHelped, isHelped }: SectionOptionsPropsTypes) => {
+import { playingStyles } from '../../styles/playing.styles'
+
+const Options = memo(({ options, nextQuestion, optionsHelped, isHelped, t }: OptionsPropsTypes) => {
+
+    const { firstHalf, secondHalf } = useMemo(() => {
+        const mid = Math.ceil(options.length / 2)
+        return {
+            firstHalf: options.slice(0, mid),
+            secondHalf: options.slice(mid),
+        }
+    }, [options])
+
+    const disabledSet = useMemo(
+        () => (isHelped ? new Set(optionsHelped) : null),
+        [isHelped, optionsHelped]
+    )
+
     return (
         <View style={playingStyles.containerOptions}>
-            <SectionOptions options={options.slice(0, options.length / 2)} nextQuestion={nextQuestion} optionsHelped={optionsHelped} isHelped={isHelped} />
-            <SectionOptions options={options.slice(options.length / 2, options.length)} nextQuestion={nextQuestion} optionsHelped={optionsHelped} isHelped={isHelped} />
+            <SectionOptions
+                options={firstHalf}
+                nextQuestion={nextQuestion}
+                disabledSet={disabledSet}
+                t={t}
+            />
+            <SectionOptions
+                options={secondHalf}
+                nextQuestion={nextQuestion}
+                disabledSet={disabledSet}
+                t={t}
+            />
         </View>
     )
-}
+})
 
 export default Options

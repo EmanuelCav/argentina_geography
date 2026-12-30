@@ -1,21 +1,24 @@
 import { memo } from 'react'
 import { View } from 'react-native'
 
-import { playingStyles } from '../../../../styles/playing.styles'
-
 import Option from './Option'
 
-import { SectionOptionsPropsTypes } from '../../../../types/props.types'
+import { playingStyles } from '../../../../styles/playing.styles'
 
-const SectionOptions = memo(({ options, nextQuestion, isHelped, optionsHelped }: SectionOptionsPropsTypes) => {
+import { SectionOptionsPropsTypes } from '../../../../types/game.types'
+
+const SectionOptions = memo(({ options, nextQuestion, disabledSet, t }: SectionOptionsPropsTypes) => {
     return (
         <View style={playingStyles.containerSectionOptions}>
-            {
-                options.map((option: string, index: number) => {
-                    return <Option option={option} disabled={isHelped ? optionsHelped.includes(option) : false}
-                    nextQuestion={nextQuestion} key={index} />
-                })
-            }
+            {options.map((option: string) => (
+                <Option
+                    key={option}
+                    option={option}
+                    disabled={disabledSet ? disabledSet.has(option) : false}
+                    nextQuestion={nextQuestion}
+                    t={t}
+                />
+            ))}
         </View>
     )
 })

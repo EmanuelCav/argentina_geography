@@ -32,34 +32,78 @@ export const generateGame = (questions: IQuestion[], allQuestions: IQuestion[], 
 
 export const generateQuestions = (allQuestions: IQuestion[], categories: ICategory[], amountQuestions: number): IQuestion[] => {
 
-    let avaibleQuestions: IQuestion[] = []
+    let availableQuestions: IQuestion[] = []
 
-    for (let i = 0; i < categories.filter(c => c.isSelect).length; i++) {
-        const filterQuestions: IQuestion[] = allQuestions.filter(q => (q.category === categories.filter(c => c.isSelect)[i].category) && q.isAnswer)
+    for (const category of categories) {
 
-        for (let j = 0; j < filterQuestions.length; j++) {
-            avaibleQuestions.push({ ...filterQuestions[j], options: [] })
-        }
-    }
+        const filterQuestions = shuffle(
+            allQuestions.filter(q =>
+                q.category === category.category && q.isAnswer
+            )
+        )
 
-    if (avaibleQuestions.length < amountQuestions) {
-
-        let copyAvaibleQuestions = [...avaibleQuestions]
-
-        for (let i = 0; i < (amountQuestions - avaibleQuestions.length); i++) {
-            const randomQuestion = Math.floor(Math.random() * avaibleQuestions.length);
-            copyAvaibleQuestions.push({
-                ...avaibleQuestions[randomQuestion],
+        for (const question of filterQuestions) {
+            availableQuestions.push({
+                ...question,
                 options: []
             })
         }
-
-        return shuffle(copyAvaibleQuestions)
-
     }
 
-    return shuffle(avaibleQuestions).slice(0, amountQuestions)
+    const questionsByCategory = new Map<string, IQuestion[]>()
 
+    for (const question of availableQuestions) {
+
+        if (!questionsByCategory.has(question.category)) {
+            questionsByCategory.set(question.category, [])
+        }
+
+        questionsByCategory.get(question.category)!.push(question)
+    }
+
+    const categoryKeys = shuffle(
+        Array.from(questionsByCategory.keys())
+    )
+
+    const selectedQuestions: IQuestion[] = []
+
+    while (
+        selectedQuestions.length < amountQuestions &&
+        categoryKeys.some(category =>
+            questionsByCategory.get(category)!.length > 0
+        )
+    ) {
+
+        for (const category of categoryKeys) {
+
+            if (selectedQuestions.length >= amountQuestions) break
+
+            const questions = questionsByCategory.get(category)!
+
+            if (questions.length > 0) {
+                selectedQuestions.push(questions.pop()!)
+            }
+        }
+    }
+
+    if (selectedQuestions.length < amountQuestions) {
+
+        const remaining = amountQuestions - selectedQuestions.length
+
+        for (let i = 0; i < remaining; i++) {
+
+            const randomQuestion = selectedQuestions[
+                Math.floor(Math.random() * selectedQuestions.length)
+            ]
+
+            selectedQuestions.push({
+                ...randomQuestion,
+                options: []
+            })
+        }
+    }
+
+    return shuffle(selectedQuestions)
 }
 
 export const shuffle = (array: any[]): any[] => {

@@ -11,7 +11,7 @@ export const tentStyle = StyleSheet.create({
     },
 
     textTitleTent: {
-        fontSize: Dimensions.get("window").height / 31,
+        fontSize: Dimensions.get("window").height / 41,
         color: '#00ACC1',
         fontFamily: 'Inter-Medium',
         textAlign: 'center'

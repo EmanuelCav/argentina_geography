@@ -126,7 +126,7 @@ export const optionStyle = StyleSheet.create({
     },
 
     containerSelectLanguage: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         zIndex: 20,
         justifyContent: 'center',
         alignItems: 'center',

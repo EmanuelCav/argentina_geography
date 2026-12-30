@@ -1,12 +1,10 @@
 import { Pressable, Text, View, Modal } from "react-native"
 
-import i18n from '../../../i18n';
-
-import { ShowExitPropsType } from "../../types/props.types"
+import { ShowExitPropsType } from "../../types/game.types"
 
 import { playingStyles } from "../../styles/playing.styles"
 
-const ShowExit = ({ continueHome, setIsExit }: ShowExitPropsType) => {
+const ShowExit = ({ continueHome, setIsExit, t }: ShowExitPropsType) => {
     return (
         <Modal
             visible
@@ -17,20 +15,20 @@ const ShowExit = ({ continueHome, setIsExit }: ShowExitPropsType) => {
             <View style={playingStyles.containerPreFinish}>
                 <View style={playingStyles.containFinish}>
                     <Text style={playingStyles.textPreFinish}>
-                        {i18n.t("sureExit")}
+                        {t("sureExit")}
                     </Text>
 
                     <Pressable style={({ pressed }) => [{ backgroundColor: pressed ? '#32b2c2' : '#00ACC1', },
                     playingStyles.containerHelpsAdd]} onPress={continueHome}>
                         <Text style={playingStyles.textHelpGame}>
-                            {i18n.t("exit").toUpperCase()}
+                            {t("exit").toUpperCase()}
                         </Text>
                     </Pressable>
 
                     <Pressable style={({ pressed }) => [{ backgroundColor: pressed ? '#32b2c2' : '#00ACC1', },
                     playingStyles.containerHelpsAdd]} onPress={() => setIsExit(false)}>
                         <Text style={playingStyles.textHelpGame}>
-                            {i18n.t("cancel")}
+                            {t("cancel")}
                         </Text>
                     </Pressable>
                 </View>

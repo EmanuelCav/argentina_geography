@@ -1,7 +1,7 @@
 import { Pressable, Text, Dimensions } from 'react-native'
 import { Entypo } from '@expo/vector-icons'
 
-import { HelpsPropsType } from '../../../../types/props.types'
+import { HelpsPropsType } from '../../../../types/game.types'
 
 import { playingStyles } from '../../../../styles/playing.styles'
 

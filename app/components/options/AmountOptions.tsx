@@ -1,14 +1,13 @@
 import { useCallback } from 'react';
 import { View, Text } from 'react-native'
-import i18n from '../../../i18n';
 
 import ButtonOptions from './components/ButtonOptions'
 
-import { AmountOptionsPropsType } from '../../types/props.types'
+import { AmountOptionsPropsType } from '../../types/settings.types';
 
 import { optionStyle } from '../../styles/options.styles'
 
-const AmountOptions = ({ amountOptions, setOptionsUser }: AmountOptionsPropsType) => {
+const AmountOptions = ({ amountOptions, setOptionsUser, t }: AmountOptionsPropsType) => {
 
     const selectAmountOptions = useCallback((number: number) => {
         setOptionsUser(optionData => ({
@@ -21,7 +20,7 @@ const AmountOptions = ({ amountOptions, setOptionsUser }: AmountOptionsPropsType
     return (
         <View style={optionStyle.containerAmountOptions}>
             <Text style={optionStyle.titleOption}>
-                {i18n.t("titleOptions")}
+                {t("titleOptions")}
             </Text>
 
             <View style={optionStyle.gridButtons}>

@@ -1,15 +1,15 @@
 import { View, Text, Pressable } from "react-native";
 import { Entypo } from "@expo/vector-icons";
-import i18n from "../../../i18n";
 
 import { optionStyle } from "../../styles/options.styles";
 
-import { AmountQuestionsPropsType } from "../../types/props.types";
 import { IOptionUser } from "../../interface/User";
+import { AmountQuestionsPropsType } from "../../types/settings.types";
 
 const AmountQuestions = ({
   amountQuestions,
   setOptionsUser,
+  t
 }: AmountQuestionsPropsType) => {
 
   const decrease = () => {
@@ -33,7 +33,7 @@ const AmountQuestions = ({
   return (
     <View style={optionStyle.containerAmountQuestion}>
       <Text style={optionStyle.titleOption}>
-        {i18n.t("amountQuestions")}
+        {t("amountQuestions")}
       </Text>
 
       <Text style={optionStyle.textAlertAmountQuestion}>

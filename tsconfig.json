@@ -3,12 +3,24 @@
   "compilerOptions": {
     "outDir": "build",
     "jsx": "react-jsx",
-    "typeRoots": ["/types"],
-    "strict": true
+    "typeRoots": [
+      "/types"
+    ],
+    "strict": true,
+    "paths": {
+      "@firebase/auth": [
+        "./node_modules/@firebase/auth/dist/index.rn.d.ts"
+      ]
+    }
   },
-  "files": ["types/env.d.ts"],
-  "include": [
-    "app"
+  "files": [
+    "types/env.d.ts"
   ],
-  "exclude": ["node_modules"]
+  "include": [
+    "app",
+    "app.config.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }

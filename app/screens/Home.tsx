@@ -1,27 +1,62 @@
-import { useContext, useEffect } from 'react'
+import { Alert } from 'react-native';
+import { useCallback, useContext, useEffect } from 'react'
 import * as StoreReview from 'expo-store-review';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useFocusEffect } from '@react-navigation/native';
 
 import Container from '../components/components/Container';
 import AdSwitcher from '../components/add/AdSwitcher';
 import Menu from '../components/home/Menu'
-import Title from '../components/home/Title'
+import WarningEmail from '../components/home/WarningEmail';
+import UserCard from '../components/home/UserCard';
 
 import { StackNavigation } from '../types/props.types'
 import { IUser } from '../interface/User'
-import { IGame } from '../interface/Game'
 
 import { UserContext } from '../server/context/user.context'
-import { GameContext } from '../server/context/game.context'
 
 import { useConnection } from '../hooks/useConnection';
+import { useLanguage } from '../hooks/useLanguage';
+import { useAuth } from '../hooks/useAuth';
 
 const Home = ({ navigation }: { navigation: StackNavigation }) => {
 
-  const { categories, amountOptions, amountQuestions, isAdd, categoryAllAction, isReviewed } = useContext<IUser>(UserContext)
-  const { gameAction } = useContext<IGame>(GameContext)
+  const { isReviewed, isAdd } = useContext<IUser>(UserContext)
 
+  const { user, userData, loading, resendVerificationEmail, emailVerified, refreshUserData } = useAuth()
   const isConnection = useConnection()
+  const { t } = useLanguage()
+
+  const handleLogin = () => {
+    navigation.navigate("Login")
+  }
+
+  const handleRegister = () => {
+    navigation.navigate("SignUp")
+  }
+
+  const handleResendEmail = async () => {
+    try {
+      await resendVerificationEmail()
+      Alert.alert(
+        t("email_sent_title"),
+        t("email_sent_message")
+      )
+    } catch (error: any) {
+      if (error?.code === "auth/daily-limit-reached") {
+        Alert.alert(
+          t("warning"),
+          t("email_resend_daily_limit")
+        )
+        return
+      }
+
+      Alert.alert(
+        t("error"),
+        t("email_resend_wait")
+      )
+    }
+  }
 
   const requestAppReview = async () => {
 
@@ -37,6 +72,14 @@ const Home = ({ navigation }: { navigation: StackNavigation }) => {
       console.error("Error requesting review:", error);
     }
   }
+
+  useFocusEffect(
+    useCallback(() => {
+      if (user) {
+        refreshUserData()
+      }
+    }, [user, refreshUserData])
+  )
 
   useEffect(() => {
 
@@ -65,12 +108,36 @@ const Home = ({ navigation }: { navigation: StackNavigation }) => {
 
   return (
     <Container>
+
       {
-        isConnection && isAdd && <AdSwitcher />
+        (user && !emailVerified) ? (
+          <WarningEmail
+            handleResendEmail={handleResendEmail}
+            isConnection={isConnection}
+            t={t}
+          />
+        ) : (
+          <>
+            {
+              isConnection && isAdd && <AdSwitcher t={t} />
+            }
+          </>
+        )
       }
-      <Title />
-      <Menu navigation={navigation} categories={categories} amountOptions={amountOptions} amountQuestions={amountQuestions} gameAction={gameAction!}
-        isConnection={isConnection} categoryAllAction={categoryAllAction!} />
+
+      <UserCard
+        userData={userData!}
+        loading={loading}
+        handleLogin={handleLogin}
+        handleRegister={handleRegister}
+        navigation={navigation}
+        isConnection={isConnection}
+        canConfigProfile={true}
+        t={t}
+      />
+
+      <Menu navigation={navigation} isConnection={isConnection} t={t} />
+
     </Container>
   )
 }

@@ -2,8 +2,7 @@ import { PlayingState } from "../../types/playing.types";
 
 export const initialPlayingState: PlayingState = {
     time: {
-        seconds: 0,
-        realSeconds: 0
+        seconds: 0
     },
     progress: {
         numberQuestion: 0,

@@ -2,7 +2,7 @@ import { Text, Pressable } from 'react-native'
 
 import { categoriesStyle } from '../../../styles/categories.styles'
 
-import { ActionCategoryPropsType } from '../../../types/props.types'
+import { ActionCategoryPropsType } from '../../../types/categories.types'
 
 const ActionCategory = ({ text, changeAllCategory, isSelect }: ActionCategoryPropsType) => {
   return (

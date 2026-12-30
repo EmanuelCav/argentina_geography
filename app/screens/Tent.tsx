@@ -1,7 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { Alert, Text } from "react-native";
 import * as RNIap from "expo-iap";
-import i18n from "../../i18n";
 
 import Container from "../components/components/Container";
 import HeaderTent from "../components/tent/HeaderTent";
@@ -17,6 +16,8 @@ import { IUser } from "../interface/User";
 import { IGame } from "../interface/Game";
 
 import { tentStyle } from "../styles/tent.styles";
+
+import { useLanguage } from "../hooks/useLanguage";
 
 const PRODUCT_CONFIG = {
     geo_ar_10ayudas: {
@@ -46,6 +47,8 @@ const Tent = ({ navigation }: { navigation: StackNavigation }) => {
 
     const [buyStatus, setBuyStatus] = useState("");
     const [products, setProducts] = useState<RNIap.Product[]>([]);
+
+    const { t } = useLanguage()
 
     useEffect(() => {
 
@@ -142,12 +145,12 @@ const Tent = ({ navigation }: { navigation: StackNavigation }) => {
             if (config.consumable) {
 
                 setBuyStatus(
-                    `${i18n.t("received")} ${config.quantity} ${i18n.t("aidsCorrectly")}`
+                    `${t("received")} ${config.quantity} ${t("aidsCorrectly")}`
                 );
 
             } else {
 
-                setBuyStatus(i18n.t("advertisingRemoved"));
+                setBuyStatus(t("advertisingRemoved"));
 
             }
 
@@ -157,8 +160,8 @@ const Tent = ({ navigation }: { navigation: StackNavigation }) => {
             });
 
             Alert.alert(
-                i18n.t("successfulPurchase"),
-                i18n.t("messageSuccessfulPurchase")
+                t("successfulPurchase"),
+                t("messageSuccessfulPurchase")
             );
 
         } catch (error: any) {
@@ -175,8 +178,8 @@ const Tent = ({ navigation }: { navigation: StackNavigation }) => {
                 console.log(error);
 
                 Alert.alert(
-                    i18n.t("purchaseError"),
-                    i18n.t("purchaseNotCompleted")
+                    t("purchaseError"),
+                    t("purchaseNotCompleted")
                 );
 
             }
@@ -186,7 +189,7 @@ const Tent = ({ navigation }: { navigation: StackNavigation }) => {
     return (
         <Container>
 
-            <HeaderTent />
+            <HeaderTent t={t} />
 
             {!!buyStatus && (
                 <Text style={tentStyle.buyStatus}>
@@ -198,15 +201,17 @@ const Tent = ({ navigation }: { navigation: StackNavigation }) => {
                 elements={products}
                 handleBuy={handleBuy}
                 isAdd={isAdd}
+                t={t}
             />
 
             <ButtonAccept
-                func={() => {
+                handlePress={() => {
                     setBuyStatus("");
                     navigation.goBack();
                 }}
-                text={i18n.t("return")}
-                isCategory={false}
+                text={t("return")}
+                disabled={false}
+                loading={false}
             />
 
         </Container>

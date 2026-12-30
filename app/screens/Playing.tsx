@@ -1,13 +1,12 @@
-import { useCallback, useContext, useEffect, useMemo, useReducer, useState } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { UserContext } from '../server/context/user.context'
 import { GameContext } from '../server/context/game.context'
 
-import { IGame } from '../interface/Game'
+import { IGame, ISessionTopicAnswer } from '../interface/Game'
 import { IUser } from '../interface/User'
-import { PlayingType } from '../types/props.types'
-import { HelpType } from '../types/key.props';
+import { HelpType, PlayingType } from '../types/props.types'
 
 import Container from '../components/components/Container';
 import Question from '../components/playing/Question'
@@ -22,24 +21,59 @@ import * as PlayingConstants from '../server/constants/playing.const';
 import playingReducer from '../server/reducer/playing.reducer';
 import { initialPlayingState } from '../server/value/playing.value';
 
-import { helpsOptions } from '../helper/playing'
+import { calculateGamePoints, helpsOptions } from '../helper/playing'
+import { prefetchImage } from '../helper/image';
 
 import { useConnection } from '../hooks/useConnection';
 import { useDisableBack } from '../hooks/useDisableBack';
 import { useAdsPlaying } from '../hooks/useAdsPlaying';
+import { useLanguage } from '../hooks/useLanguage';
+import { useAuth } from '../hooks/useAuth';
+
+import { addHelpsToUser, saveCompletedGameToUser } from '../providers/playGame';
 
 const Playing = ({ navigation, route }: PlayingType) => {
 
-    const { amountOptions, helpsAction, helps, isAdd, countAction, correctAction, setIsReviewed } = useContext<IUser>(UserContext)
+    const { amountOptions, helpsAction, helps, isAdd, setIsReviewed, topicsSelected, recordTopicAnswer } = useContext<IUser>(UserContext)
     const { questions } = useContext<IGame>(GameContext)
 
     const [state, dispatch] = useReducer(playingReducer, initialPlayingState)
 
+    const [isNewRecord, setIsNewRecord] = useState<boolean>(false)
     const [isExit, setIsExit] = useState<boolean>(false)
 
+    const consumedHelpRef = useRef<string | null>(null);
+    const statsSavedRef = useRef<boolean>(false)
+    const recordedAnswerRef = useRef<string | null>(null)
+    const sessionAnswersRef = useRef<ISessionTopicAnswer[]>([])
+
+    const { user, refreshUserData } = useAuth()
+
+    const handleRewardEarned = useCallback(async () => {
+
+        dispatch({
+            type: PlayingConstants.ADDS,
+            payload: true,
+        });
+
+        helpsAction!("add");
+
+        if (user) {
+
+            const saved = await addHelpsToUser(2);
+
+            if (saved) {
+                await refreshUserData();
+            }
+        }
+
+    }, [helpsAction, refreshUserData, user]);
+
+    const { interstitial, rewarded, isIntersitialLoaded, isRewardedLoaded } =
+        useAdsPlaying(handleRewardEarned);
     useDisableBack()
+    const { t } = useLanguage()
     const isConnectionPlaying = useConnection()
-    const { interstitial, rewarded, isIntersitialLoaded, isRewardedLoaded } = useAdsPlaying()
 
     const [helpType, setHelpType] = useState<HelpType>('help')
 
@@ -49,6 +83,29 @@ const Playing = ({ navigation, route }: PlayingType) => {
             amountOptions
         )
     }, [state.progress.numberQuestion, state.flags.isGameError])
+
+    const earnedPoints = useMemo(() => {
+        if (!state.flags.isFinish || state.flags.isGameError) return 0
+        return calculateGamePoints(
+            state.progress.corrects,
+            questions.length,
+            amountOptions,
+            state.time.seconds,
+            topicsSelected ? topicsSelected.length : 1
+        )
+    }, [
+        state.flags.isFinish,
+        state.flags.isGameError,
+        state.progress.corrects,
+        questions.length,
+        amountOptions,
+        state.time.seconds,
+        topicsSelected
+    ])
+
+    const currentQuestions = state.flags.isGameError
+        ? state.gameErrors
+        : questions;
 
     const nextQuestion = useCallback((value: string) => {
 
@@ -98,6 +155,7 @@ const Playing = ({ navigation, route }: PlayingType) => {
     }
 
     const showErrors = () => {
+        setIsNewRecord(false)
         dispatch({
             type: PlayingConstants.SHOW_ERRORS
         })
@@ -118,11 +176,17 @@ const Playing = ({ navigation, route }: PlayingType) => {
                 }
             }
 
-            navigation.replace('Home')
+            navigation.reset({
+                index: 0,
+                routes: [{ name: "Home" }],
+            });
 
         } catch (error) {
             console.error("Error showing interstitial ad or navigate:", error);
-            navigation.replace('Home')
+            navigation.reset({
+                index: 0,
+                routes: [{ name: "Home" }],
+            });
         }
     }
 
@@ -130,30 +194,32 @@ const Playing = ({ navigation, route }: PlayingType) => {
 
         try {
 
-            dispatch({
-                type: PlayingConstants.HELPED,
-                payload: true
-            })
+            if (type === "help") {
+                setHelpType("help");
+                dispatch({
+                    type: PlayingConstants.HELPED,
+                    payload: true,
+                });
+                return;
+            }
 
-            setHelpType(type)
+            if (!isConnectionPlaying) return;
 
-            if (type === 'add') {
-                if (isConnectionPlaying) {
-                    if (rewarded.loaded || isRewardedLoaded) {
-                        rewarded.show()
-                        dispatch({
-                            type: PlayingConstants.ADDS,
-                            payload: true
-                        })
-                    } else {
-                        navigation.replace('Home')
-                    }
-                }
+            if (rewarded.loaded || isRewardedLoaded) {
+                await rewarded.show();
+            } else {
+                navigation.reset({
+                    index: 0,
+                    routes: [{ name: "Home" }],
+                });
             }
 
         } catch (error) {
             console.error("Error showing rewarded ad:", error);
-            navigation.replace('Home')
+            navigation.reset({
+                index: 0,
+                routes: [{ name: "Home" }],
+            });
         }
     }
 
@@ -162,31 +228,128 @@ const Playing = ({ navigation, route }: PlayingType) => {
     }
 
     useEffect(() => {
-        if (!state.flags.isGameError) {
-            countAction!(questions[state.progress.numberQuestion].category)
-            return
+
+        const nextIndex = state.progress.numberQuestion + 1;
+
+        if (nextIndex >= currentQuestions.length) return;
+
+        const nextQuestion = currentQuestions[nextIndex];
+
+        if (nextQuestion?.image) {
+            prefetchImage(nextQuestion.image);
         }
-    }, [state.progress.numberQuestion])
+
+    }, [
+        state.progress.numberQuestion,
+        state.flags.isGameError,
+        state.gameErrors,
+        questions
+    ]);
 
     useEffect(() => {
-        if (!state.flags.isCorrect || state.flags.isGameError) return
+        if (state.flags.isGameError) return;
+        if (!state.flags.isCorrect && !state.flags.isIncorrect) {
+            recordedAnswerRef.current = null;
+            return;
+        }
 
-        correctAction!(questions[state.progress.numberQuestion].category)
-    }, [state.flags.isCorrect])
+        const currentQuestion = questions[state.progress.numberQuestion];
+        if (!currentQuestion) return;
+
+        const answerKey = `main_${state.progress.numberQuestion}`;
+        if (recordedAnswerRef.current === answerKey) return;
+
+        recordedAnswerRef.current = answerKey;
+
+        const isCorrect = Boolean(state.flags.isCorrect);
+        const isImage = Boolean(currentQuestion.image);
+
+        if (user) {
+            sessionAnswersRef.current.push({
+                category: currentQuestion.category,
+                isCorrect,
+                isImage
+            });
+        } else {
+            recordTopicAnswer!(
+                currentQuestion.category,
+                isCorrect,
+                isImage
+            );
+        }
+    }, [
+        user,
+        state.flags.isCorrect,
+        state.flags.isIncorrect,
+        state.flags.isGameError,
+        state.progress.numberQuestion,
+        questions,
+        recordTopicAnswer
+    ]);
 
     useEffect(() => {
-        if (state.flags.isHelped) {
-            handleHelp(helpType)
-        }
-    }, [state.flags.isHelped])
+        if (!state.flags.isFinish || state.flags.isGameError) return;
+        if (!user || statsSavedRef.current) return;
+
+        statsSavedRef.current = true;
+        const answersSnapshot = [...sessionAnswersRef.current];
+
+        saveCompletedGameToUser(earnedPoints, answersSnapshot)
+            .then(({ isNewRecord: brokeRecord }) => {
+                setIsNewRecord(brokeRecord)
+                return refreshUserData()
+            })
+            .catch((error) => {
+                console.error("Error saving game stats to Firebase:", error);
+                statsSavedRef.current = false;
+            });
+    }, [
+        state.flags.isFinish,
+        state.flags.isGameError,
+        earnedPoints,
+        user,
+        refreshUserData
+    ]);
+
+    useEffect(() => {
+        consumedHelpRef.current = null;
+    }, [state.progress.numberQuestion, state.flags.isGameError]);
+
+    useEffect(() => {
+
+        if (!state.flags.isHelped || helpType !== "help") return;
+
+        const helpKey = `${state.flags.isGameError ? "err" : "main"}_${state.progress.numberQuestion}`;
+        if (consumedHelpRef.current === helpKey) return;
+
+        consumedHelpRef.current = helpKey;
+
+        handleHelp("help");
+
+        if (!user) return;
+
+        addHelpsToUser(-1)
+            .then((saved) => {
+                if (saved) return refreshUserData();
+            })
+            .catch((error) => {
+                console.error("Error syncing spent help to Firebase:", error);
+                consumedHelpRef.current = null;
+            });
+    }, [
+        state.flags.isHelped,
+        helpType,
+        state.flags.isGameError,
+        state.progress.numberQuestion,
+        user,
+        refreshUserData,
+    ]);
 
     useEffect(() => {
         if (route.params.isConnection) {
             if (!isConnectionPlaying) {
                 if (state.progress.numberQuestion === 0) {
-                    navigation.replace("Categories", {
-                        isPlaying: true
-                    })
+                    navigation.replace("Categories")
                 } else {
                     dispatch({
                         type: PlayingConstants.PRE_FINISH,
@@ -199,27 +362,42 @@ const Playing = ({ navigation, route }: PlayingType) => {
 
     return (
         <Container>
-            <Question question={!state.flags.isGameError ? questions[state.progress.numberQuestion] : state.gameErrors[state.progress.numberQuestion]} />
+            <Question question={!state.flags.isGameError ? questions[state.progress.numberQuestion] : state.gameErrors[state.progress.numberQuestion]} t={t} />
             <GameStatistics seconds={state.time.seconds} dispatch={dispatch} questions={!state.flags.isGameError ? questions.length : state.gameErrors.length}
-                numberQuestion={state.progress.numberQuestion + 1} realSeconds={state.time.realSeconds} isGameError={state.flags.isGameError}
+                numberQuestion={state.progress.numberQuestion + 1} isGameError={state.flags.isGameError} t={t}
                 isCorrect={state.flags.isCorrect} isIncorrect={state.flags.isIncorrect} isFinish={state.flags.isFinish} isPreFinish={state.flags.isPreFinish}
                 isHelped={state.flags.isHelped} helps={helps} changeHelp={changeHelp} exit={setIsExit}
             />
             {
-                isExit && <ShowExit continueHome={continueHome} setIsExit={setIsExit} />
+                isExit && <ShowExit continueHome={continueHome} setIsExit={setIsExit} t={t} />
             }
             {
                 (state.flags.isCorrect || state.flags.isIncorrect) ?
-                    <Answer answer={state.flags.isCorrect} correctAnswer={!state.flags.isGameError ? questions[state.progress.numberQuestion].answer : state.gameErrors[state.progress.numberQuestion].answer} continueGame={continueGame} />
+                    <Answer answer={state.flags.isCorrect} correctAnswer={!state.flags.isGameError ? questions[state.progress.numberQuestion].answer : state.gameErrors[state.progress.numberQuestion].answer} continueGame={continueGame} t={t} />
                     :
-                    <Options options={!state.flags.isGameError ? questions[state.progress.numberQuestion].options! : state.gameErrors[state.progress.numberQuestion].options!} nextQuestion={nextQuestion} isHelped={state.flags.isHelped} optionsHelped={optionsHelped} />
+                    <Options options={!state.flags.isGameError ? questions[state.progress.numberQuestion].options! : state.gameErrors[state.progress.numberQuestion].options!} nextQuestion={nextQuestion} isHelped={state.flags.isHelped} optionsHelped={optionsHelped} t={t} />
             }
             {
-                state.flags.isPreFinish && <PreFinish preFinish={preFinish} />
+                state.flags.isPreFinish && <PreFinish preFinish={preFinish} t={t} />
             }
             {
-                state.flags.isFinish && <Finish seconds={state.time.realSeconds} corrects={state.progress.corrects} questions={!state.flags.isGameError ? questions.length : state.gameErrors.length} isRecompensadoLoaded={isRewardedLoaded || rewarded.loaded}
-                    showErrors={showErrors} continueHome={continueHome} isGameError={state.flags.isGameError} isAdd={state.flags.isAdds} changeHelp={changeHelp} isConnection={route.params.isConnection} isConnectionPlaying={isConnectionPlaying} />
+                state.flags.isFinish && <Finish
+                    seconds={state.time.seconds}
+                    corrects={state.progress.corrects}
+                    questions={!state.flags.isGameError ? questions.length : state.gameErrors.length}
+                    isRecompensadoLoaded={isRewardedLoaded || rewarded.loaded}
+                    showErrors={showErrors}
+                    continueHome={continueHome}
+                    isGameError={state.flags.isGameError}
+                    isAdd={state.flags.isAdds}
+                    changeHelp={changeHelp}
+                    isConnection={route.params.isConnection}
+                    isConnectionPlaying={isConnectionPlaying}
+                    t={t}
+                    earnedPoints={earnedPoints}
+                    user={user}
+                    isNewRecord={isNewRecord}
+                />
             }
         </Container>
     )

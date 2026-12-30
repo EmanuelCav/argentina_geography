@@ -1,10 +1,10 @@
 import { Pressable, Text } from "react-native"
 
-import i18n from '../../../../../i18n';
+import { BackPropsType } from "../../../../types/game.types"
 
 import { playingStyles } from "../../../../styles/playing.styles"
 
-const Back = ({ exit }: { exit: (isExit: boolean) => void }) => {
+const Back = ({ exit, t }: BackPropsType) => {
     return (
         <Pressable style={({ pressed }) => [
             {
@@ -12,7 +12,7 @@ const Back = ({ exit }: { exit: (isExit: boolean) => void }) => {
             },
             playingStyles.buttonHelp
         ]} onPress={() => exit(true)}>
-            <Text style={playingStyles.helpText}>{i18n.t("exit")}</Text>
+            <Text style={playingStyles.helpText}>{t("exit")}</Text>
         </Pressable>
     )
 }

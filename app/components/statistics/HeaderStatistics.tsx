@@ -1,20 +1,25 @@
 import { View, Text } from 'react-native'
-import i18n from '../../../i18n';
 
-import { ICategory } from '../../interface/Game'
+import { HeaderStatisticsPropsType } from '../../types/statistics.types'
 
-import { statiscsStyles } from '../../styles/statistics.styles'
+import { statisticsStyles } from '../../styles/statistics.styles'
 
 import { totalCorrects, totalQuestions } from '../../helper/statistics'
 
-const HeaderStatistics = ({ categories }: { categories: ICategory[] }) => {
+const HeaderStatistics = ({ topics, t, record }: HeaderStatisticsPropsType) => {
     return (
-        <View style={statiscsStyles.containerHeaderStatistics}>
-            <Text style={statiscsStyles.categoryText}>{i18n.t("total")}</Text>
-            <Text style={statiscsStyles.statisticText}>{i18n.t("amountQuestionsStatistic")}: {totalQuestions(categories)}</Text>
-            <Text style={statiscsStyles.statisticText}>
-                {i18n.t("corrects")}: {totalCorrects(categories)} ({totalQuestions(categories) > 0 ? ((100 * totalCorrects(categories)) / totalQuestions(categories)).toFixed(2) : 0}%)
+        <View style={statisticsStyles.containerHeaderStatistics}>
+            <Text style={statisticsStyles.categoryText}>{t("total")}</Text>
+            <Text style={statisticsStyles.statisticText}>{t("amountQuestionsStatistic")}: {totalQuestions(topics)}</Text>
+            <Text style={statisticsStyles.statisticText}>
+                {t("corrects")}: {totalCorrects(topics)} ({totalQuestions(topics) > 0 ? ((100 * totalCorrects(topics)) / totalQuestions(topics)).toFixed(2) : 0}%)
             </Text>
+            {
+                record &&
+                <Text style={statisticsStyles.statisticText}>
+                    {t("record")}: {record} xp
+                </Text>
+            }
         </View>
     )
 }

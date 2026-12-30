@@ -1,85 +1,81 @@
-import { useEffect, useState } from 'react'
-import { Platform, StatusBar } from 'react-native'
+import { useEffect, useRef, useState } from "react";
+import { Platform, StatusBar } from "react-native";
 import {
     InterstitialAd,
     RewardedAd,
     AdEventType,
     RewardedAdEventType,
     TestIds,
-} from 'react-native-google-mobile-ads'
-import { EXPO_INTERSTITIAL, EXPO_RECOMPESADO } from '@env'
+} from "react-native-google-mobile-ads";
+import { EXPO_INTERSTITIAL, EXPO_RECOMPESADO } from "@env";
 
-const interstitialId = __DEV__ ? TestIds.INTERSTITIAL : EXPO_INTERSTITIAL
-const rewardedId = __DEV__ ? TestIds.REWARDED : EXPO_RECOMPESADO
+const interstitialId = __DEV__ ? TestIds.INTERSTITIAL : EXPO_INTERSTITIAL;
+const rewardedId = __DEV__ ? TestIds.REWARDED : EXPO_RECOMPESADO;
 
-const interstitial = InterstitialAd.createForAdRequest(interstitialId)
-const rewarded = RewardedAd.createForAdRequest(rewardedId)
+const interstitial = InterstitialAd.createForAdRequest(interstitialId);
+const rewarded = RewardedAd.createForAdRequest(rewardedId);
 
-export const useAdsPlaying = () => {
+export const useAdsPlaying = (onRewardEarned?: () => void) => {
+    const [isIntersitialLoaded, setIsInterstitialLoaded] = useState(false);
+    const [isRewardedLoaded, setIsRewardedLoaded] = useState(false);
 
-    const [isIntersitialLoaded, setIsInterstitialLoaded] = useState<boolean>(false)
-    const [isRewardedLoaded, setIsRewardedLoaded] = useState<boolean>(false)
+    const onRewardEarnedRef = useRef(onRewardEarned);
+    onRewardEarnedRef.current = onRewardEarned;
 
     useEffect(() => {
+        interstitial.load();
 
-        interstitial.load()
-
-        const unsubLoaded = interstitial.addAdEventListener(
-            AdEventType.LOADED,
-            () => setIsInterstitialLoaded(true)
-        )
-
-        const unsubOpened = interstitial.addAdEventListener(
-            AdEventType.OPENED,
-            () => {
-                if (Platform.OS === 'ios') {
-                    StatusBar.setHidden(true)
-                }
-            }
-        )
-
-        const unsubClosed = interstitial.addAdEventListener(
-            AdEventType.CLOSED,
-            () => {
-                if (Platform.OS === 'ios') {
-                    StatusBar.setHidden(false)
-                }
-                setIsInterstitialLoaded(false)
-                interstitial.load()
-            }
-        )
+        const unsubLoaded = interstitial.addAdEventListener(AdEventType.LOADED, () =>
+            setIsInterstitialLoaded(true)
+        );
+        const unsubOpened = interstitial.addAdEventListener(AdEventType.OPENED, () => {
+            if (Platform.OS === "ios") StatusBar.setHidden(true);
+        });
+        const unsubClosed = interstitial.addAdEventListener(AdEventType.CLOSED, () => {
+            if (Platform.OS === "ios") StatusBar.setHidden(false);
+            setIsInterstitialLoaded(false);
+            interstitial.load();
+        });
 
         return () => {
-            unsubLoaded()
-            unsubOpened()
-            unsubClosed()
-        }
-    }, [])
+            unsubLoaded();
+            unsubOpened();
+            unsubClosed();
+        };
+    }, []);
 
     useEffect(() => {
-
-        rewarded.load()
+        rewarded.load();
 
         const unsubLoaded = rewarded.addAdEventListener(
             RewardedAdEventType.LOADED,
             () => setIsRewardedLoaded(true)
-        )
+        );
 
         const unsubReward = rewarded.addAdEventListener(
             RewardedAdEventType.EARNED_REWARD,
-            () => setIsRewardedLoaded(false)
-        )
+            () => {
+                setIsRewardedLoaded(false);
+                onRewardEarnedRef.current?.();
+            }
+        );
+
+        const unsubClosed = rewarded.addAdEventListener(AdEventType.CLOSED, () => {
+            setIsRewardedLoaded(false);
+            rewarded.load();
+        });
 
         return () => {
-            unsubLoaded()
-            unsubReward()
-        }
-    }, [])
+            unsubLoaded();
+            unsubReward();
+            unsubClosed();
+        };
+    }, []);
 
     return {
         interstitial,
         rewarded,
         isIntersitialLoaded,
-        isRewardedLoaded
-    }
-}
+        isRewardedLoaded,
+    };
+};

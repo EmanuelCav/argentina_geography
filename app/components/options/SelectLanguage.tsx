@@ -1,8 +1,6 @@
 import { Text, Pressable, View, Modal } from "react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import i18n from "../../../i18n";
 
-import { SelectLanguagePropsType } from "../../types/props.types";
+import { SelectLanguagePropsType } from "../../types/settings.types";
 
 import { optionStyle } from "../../styles/options.styles";
 
@@ -12,21 +10,12 @@ const LANGUAGES = [
   { key: "pt", label: "Português" },
 ]
 
-const SelectLanguage = ({ setIsSelectLanguage, languageSelected, setLanguageSelected }: SelectLanguagePropsType) => {
+const SelectLanguage = ({ setIsSelectLanguage, languageSelected, setLanguageSelected, changeLanguage, t }: SelectLanguagePropsType) => {
 
   const handleSelectLanguage = async () => {
-
-    try {
-
-      i18n.locale = languageSelected
-      await AsyncStorage.setItem('language', languageSelected)
-      setIsSelectLanguage(false)
-
-
-    } catch (error) {
-      console.error(error)
-    }
-  }
+    await changeLanguage(languageSelected);
+    setIsSelectLanguage(false);
+  };
 
   return (
     <Modal
@@ -38,7 +27,7 @@ const SelectLanguage = ({ setIsSelectLanguage, languageSelected, setLanguageSele
       <View style={optionStyle.containerSelectLanguage}>
         <View style={optionStyle.containSelectLanguage}>
 
-          <Text style={optionStyle.selectLanguageTitle}>{i18n.t("selectLanguage")}</Text>
+          <Text style={optionStyle.selectLanguageTitle}>{t("selectLanguage")}</Text>
 
           {LANGUAGES.map((lang) => (
             <Pressable key={lang.key} style={({ pressed }) => [
@@ -61,7 +50,7 @@ const SelectLanguage = ({ setIsSelectLanguage, languageSelected, setLanguageSele
             },
             optionStyle.buttonSelectLanguage
           ]} onPress={handleSelectLanguage}>
-            <Text style={optionStyle.textButtonSelectLanguage}>{i18n.t("select")}</Text>
+            <Text style={optionStyle.textButtonSelectLanguage}>{t("select")}</Text>
           </Pressable>
         </View>
       </View>

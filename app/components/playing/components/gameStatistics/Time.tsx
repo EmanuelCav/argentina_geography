@@ -1,30 +1,31 @@
 import { memo, useEffect, useMemo } from 'react'
 import { Text } from 'react-native'
 
-import { TimePropsType } from '../../../../types/props.types'
+import { TimePropsType } from '../../../../types/game.types'
+
 import { playingStyles } from '../../../../styles/playing.styles'
 
 import { RUN_TIME } from '../../../../server/constants/playing.const'
 
 import { formatTime } from '../../../../helper/playing'
 
-const Time = memo(({ seconds, dispatch, realSeconds, isCorrect, isIncorrect, isFinish, isPreFinish }: TimePropsType) => {
+const Time = memo(({ seconds, dispatch, isFinish, isPreFinish }: TimePropsType) => {
 
     useEffect(() => {
-        if (isFinish || isPreFinish || isCorrect || isIncorrect) return
+        if (isFinish || isPreFinish) return
 
         const interval = setInterval(() => {
             dispatch({ type: RUN_TIME })
         }, 1000)
 
         return () => clearInterval(interval)
-    }, [dispatch, isFinish, isPreFinish, isCorrect, isIncorrect])
+    }, [dispatch, isFinish, isPreFinish])
 
     const formattedTime = useMemo(() => {
-        const total = realSeconds > 0 ? realSeconds : seconds
+        const total = seconds
 
         return formatTime(total)
-    }, [seconds, realSeconds])
+    }, [seconds])
 
     return (
         <Text style={playingStyles.textGameStatistics}>

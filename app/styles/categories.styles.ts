@@ -3,13 +3,14 @@ import { Dimensions, StyleSheet } from "react-native";
 export const categoriesStyle = StyleSheet.create({
 
     containerTitleCategories: {
-        height: '8%',
+        height: '6%',
         alignItems: 'center',
         justifyContent: 'center'
     },
 
     containerShowCategories: {
-        flex: 1
+        flex: 1,
+        gap: 10
     },
 
     containerCategories: {
@@ -23,14 +24,15 @@ export const categoriesStyle = StyleSheet.create({
         flex: 1,
         borderStyle: 'solid',
         borderColor: '#ffffff',
-        borderWidth: 1
+        borderWidth: 1,
+        width: '100%'
     },
 
     containerActionCategories: {
-        height: '16%',
         flexDirection: 'row',
         justifyContent: 'space-around',
-        alignItems: 'center'
+        alignItems: 'center',
+        width: '100%'
     },
 
     containerCategory: {
@@ -62,7 +64,7 @@ export const categoriesStyle = StyleSheet.create({
     },
 
     containerActionsCategories: {
-        height: '10%',
+        height: '7%',
         justifyContent: 'space-around',
         alignItems: 'center',
         flexDirection: 'row',
@@ -95,15 +97,14 @@ export const categoriesStyle = StyleSheet.create({
 
     textWithoutConnection: {
         color: '#f00',
-        fontSize: Dimensions.get("window").height / 49,
+        fontSize: 13,
         textAlign: 'center',
         marginVertical: Dimensions.get("window").height / 140
     },
 
-    backContainer: {
-        height: '7%',
-        justifyContent: 'center',
-        alignItems: 'flex-start'
+    textAmountTopics: {
+        color: "#00ACC1",
+        fontSize: 13,
+        fontFamily: "Inter-Medium",
     }
-
 })

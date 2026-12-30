@@ -1,9 +1,9 @@
 import { View, Text, Pressable, Modal } from 'react-native'
-import i18n from '../../../i18n';
 
 import { playingStyles } from '../../styles/playing.styles'
+import { PreFinishPropsType } from '../../types/game.types'
 
-const PreFinish = ({ preFinish }: { preFinish: () => void }) => {
+const PreFinish = ({ preFinish, t }: PreFinishPropsType) => {
     return (
         <Modal
             visible
@@ -12,8 +12,8 @@ const PreFinish = ({ preFinish }: { preFinish: () => void }) => {
         >
             <Pressable style={playingStyles.containerPreFinish} onPress={preFinish}>
                 <View style={playingStyles.containPreFinish}>
-                    <Text style={playingStyles.textPreFinish}>{i18n.t("gamefinished")}</Text>
-                    <Text style={playingStyles.textPreFinish}>{i18n.t("touchToContinue")}</Text>
+                    <Text style={playingStyles.textPreFinish}>{t("gamefinished")}</Text>
+                    <Text style={playingStyles.textPreFinish}>{t("touchToContinue")}</Text>
                 </View>
             </Pressable>
         </Modal>

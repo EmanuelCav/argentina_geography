@@ -3,7 +3,7 @@ import { StyleSheet } from "react-native";
 export const responseStyle = StyleSheet.create({
 
     containerLoading: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         zIndex: 12,
         backgroundColor: '#00ACC1',
         justifyContent: 'center',

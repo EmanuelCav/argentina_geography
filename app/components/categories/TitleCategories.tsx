@@ -1,12 +1,11 @@
 import { View, Text } from 'react-native'
-import i18n from '../../../i18n';
 
 import { categoriesStyle } from '../../styles/categories.styles'
 
-const TitleCategories = () => {
+const TitleCategories = ({ t }: { t: (scope: string, options?: Record<string, any>) => string }) => {
   return (
     <View style={categoriesStyle.containerTitleCategories}>
-        <Text style={categoriesStyle.textTitleCategories}>{i18n.t("titleCategories")}</Text>
+      <Text style={categoriesStyle.textTitleCategories}>{t("titleCategories")}</Text>
     </View>
   )
 }
